@@ -11,7 +11,7 @@ interface Props {
 
 export const TaskList = ({ tasks, onToggle, onRemove, onEdit }: Props) => {
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+    <div className="min-h-0 flex-1 scroll-thin overflow-y-auto pr-1">
       {tasks.length === 0 ? (
         <p className="flex h-full flex-col items-center justify-center gap-2 py-10 text-xl text-text-muted">
           <IoMdCheckboxOutline className="size-10" />

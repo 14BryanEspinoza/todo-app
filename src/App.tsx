@@ -109,11 +109,13 @@ function App() {
       />
 
       <main className="flex min-h-0 min-w-0 flex-col gap-3 md:[grid-area:main] lg:mx-auto lg:w-full lg:max-w-4xl">
-        <Header />
+        <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-3">
+          <Header />
+
+          <SortTasks value={sort} onChange={setSort} />
+        </div>
 
         <AddTask onAdd={addTasks} />
-
-        <SortTasks value={sort} onChange={setSort} />
 
         <TaskList
           tasks={visibleTask}
