@@ -18,14 +18,13 @@ A task list with filters, search, priority, due dates and a light/dark theme. Ev
 
 ## Stack
 
-| Tool                     | Role                                                  |
-| ------------------------ | ----------------------------------------------------- |
-| React 19 + TypeScript    | UI and types                                          |
-| Vite                     | Dev server and build                                  |
-| Tailwind CSS v4          | Styles and theme tokens                               |
-| Zod                      | Form and stored-data validation                       |
-| Vitest + Testing Library | Unit and component tests                              |
-| ESLint + Prettier        | Linting and formatting, enforced by a pre-commit hook |
+| Tool                  | Role                                                  |
+| --------------------- | ----------------------------------------------------- |
+| React 19 + TypeScript | UI and types                                          |
+| Vite                  | Dev server and build                                  |
+| Tailwind CSS v4       | Styles and theme tokens                               |
+| Zod                   | Form and stored-data validation                       |
+| ESLint + Prettier     | Linting and formatting, enforced by a pre-commit hook |
 
 ## Getting started
 
@@ -38,15 +37,13 @@ pnpm dev
 
 ## Scripts
 
-| Command           | What it does                    |
-| ----------------- | ------------------------------- |
-| `pnpm dev`        | Dev server                      |
-| `pnpm build`      | Type check and production build |
-| `pnpm preview`    | Serve the production build      |
-| `pnpm lint`       | ESLint                          |
-| `pnpm test`       | Run the suite once              |
-| `pnpm test:watch` | Vitest in watch mode            |
-| `pnpm format`     | Prettier over the whole project |
+| Command        | What it does                    |
+| -------------- | ------------------------------- |
+| `pnpm dev`     | Dev server                      |
+| `pnpm build`   | Type check and production build |
+| `pnpm preview` | Serve the production build      |
+| `pnpm lint`    | ESLint                          |
+| `pnpm format`  | Prettier over the whole project |
 
 The same checks run in CI on every pull request and on `main`.
 
@@ -67,7 +64,7 @@ src/
 
 ## Design decisions
 
-**Task state lives in a reducer.** `tasksReducer` is a pure function with named actions (`task/add`, `task/toggle`, `task/update`, `task/remove`, `task/restore`, `task/clear-completed`). It is testable without React, and a new action has exactly one place to be written.
+**Task state lives in a reducer.** `tasksReducer` is a pure function with named actions (`task/add`, `task/toggle`, `task/update`, `task/remove`, `task/restore`, `task/clear-completed`). It does not need React to run, and a new action has exactly one place to be written.
 
 **Persistence does not clobber data on mount.** `useTasks` writes to `localStorage` after every change, but not on the first render. A corrupted stored payload is discarded in memory and is not overwritten on disk until the user makes a real change.
 
@@ -80,14 +77,6 @@ src/
 **Colors and shadows are tokens.** They live in `@theme` inside `style.css`, and the light theme overrides them through `[data-theme='light']`. Shadows use a real CSS variable instead of Tailwind's `--shadow-*`, because that utility inlines the color and cannot be swapped per theme.
 
 **Components have one responsibility each.** `App` owns the filter, the search term and the last removed task. `TaskItem` owns its own editing state. `TaskList` and `Aside` take props and report upwards.
-
-## Tests
-
-```bash
-pnpm test
-```
-
-The suite covers the reducer, storage loading and migration, the persistence hook, and the edit flow in `TaskItem`.
 
 ## Author
 
