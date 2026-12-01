@@ -27,6 +27,9 @@ function App() {
 
   const removeTask = (id: TaskId) => dispatch({ type: 'task/remove', id });
 
+  const editTask = (id: TaskId, title: string) =>
+    dispatch({ type: 'task/update', id, title });
+
   return (
     <div
       className={`grid min-h-screen grid-cols-[auto_1fr] grid-rows-[1fr_auto] ${template}`}
@@ -49,6 +52,7 @@ function App() {
           tasks={visibleTask}
           onToggle={toggleTask}
           onRemove={removeTask}
+          onEdit={editTask}
         />
       </main>
 
