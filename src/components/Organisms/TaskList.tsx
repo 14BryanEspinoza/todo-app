@@ -12,6 +12,7 @@ interface Props {
   onRemove: (id: TaskId) => void;
   onEdit: (id: TaskId, input: NewTaskInput) => void;
   onResetFilters: () => void;
+  onLoadSamples: () => void;
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -22,6 +23,7 @@ export const TaskList = ({
   onRemove,
   onEdit,
   onResetFilters,
+  onLoadSamples,
   ref,
 }: Props) => {
   return (
@@ -58,9 +60,15 @@ export const TaskList = ({
                   Aún no tienes tareas
                 </p>
                 <p className="text-xs text-text-muted md:text-sm">
-                  Agrega tu primera tarea arriba para comenzar a organizarte.
+                  Agrega tu primera tarea arriba o carga ejemplos para probar.
                 </p>
               </div>
+              <Button
+                onClick={onLoadSamples}
+                className="rounded-lg border border-border bg-field px-3 py-1.5 text-xs font-bold text-primary transition-colors hover:bg-surface-hover md:text-sm"
+              >
+                Cargar tareas de ejemplo
+              </Button>
             </>
           )}
         </div>

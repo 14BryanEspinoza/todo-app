@@ -2,6 +2,7 @@ export * from './countTasks';
 export * from './filtersContent';
 export * from './isOverdue';
 export * from './priorityContent';
+export * from './sampleTasks';
 export * from './search';
 export * from './sortTasks';
 export * from './storageTasks';

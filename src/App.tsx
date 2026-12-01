@@ -6,7 +6,7 @@ import {
   type TaskId,
   type TaskSort,
 } from '@models';
-import { isOverdue, normalizeText, sortTasks } from '@utils';
+import { createSampleTasks, isOverdue, normalizeText, sortTasks } from '@utils';
 import { useTasks } from '@hooks/useTasks';
 import {
   AddTask,
@@ -125,6 +125,10 @@ function App() {
     setSearch('');
   }, []);
 
+  const loadSamples = useCallback(() => {
+    dispatch({ type: 'task/replace', tasks: createSampleTasks() });
+  }, [dispatch]);
+
   return (
     <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] gap-3 overflow-hidden p-3 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)_auto] md:gap-4 md:p-4 md:[grid-template-areas:'aside_main'_'aside_footer']">
       <Aside
@@ -154,6 +158,7 @@ function App() {
           onRemove={removeTask}
           onEdit={editTask}
           onResetFilters={resetFilters}
+          onLoadSamples={loadSamples}
         />
       </main>
 
