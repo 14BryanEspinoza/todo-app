@@ -17,6 +17,7 @@ export const Footer = ({ className }: Props) => {
           <Link
             key={link.label}
             url={link.url}
+            aria-label={link.label}
             className="text-text hover:text-text-muted"
             target
           >

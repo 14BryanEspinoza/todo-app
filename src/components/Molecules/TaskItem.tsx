@@ -237,6 +237,7 @@ export const TaskItem = memo(function TaskItem({
                   overdue ? 'text-danger' : 'text-text-muted'
                 }`}
               >
+                {overdue && <span className="sr-only">Vencida </span>}
                 {dateDue({ date: dueDate })}
               </span>
             )}

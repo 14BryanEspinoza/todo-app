@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   type NewTaskInput,
   type Task,
@@ -29,14 +29,7 @@ function App() {
   const [sort, setSort] = useState<TaskSort>('recent');
   const [search, setSearch] = useState('');
   const [pendingUndo, setPendingUndo] = useState<PendingUndo | null>(null);
-
-  useEffect(() => {
-    if (!pendingUndo) return;
-
-    const timer = setTimeout(() => setPendingUndo(null), 5000);
-
-    return () => clearTimeout(timer);
-  }, [pendingUndo]);
+  const taskListRef = useRef<HTMLDivElement>(null);
 
   const visibleTask = useMemo(() => {
     const normalizedSearch = normalizeText(search.trim());
@@ -84,6 +77,7 @@ function App() {
         entries: [{ task, index: tasks.indexOf(task) }],
       });
       dispatch({ type: 'task/remove', id });
+      taskListRef.current?.focus();
     },
     [tasks, dispatch],
   );
@@ -109,6 +103,7 @@ function App() {
       entries,
     });
     dispatch({ type: 'task/clear-completed' });
+    taskListRef.current?.focus();
   }, [tasks, dispatch]);
 
   const undo = useCallback(() => {
@@ -117,6 +112,8 @@ function App() {
     dispatch({ type: 'task/restore', entries: pendingUndo.entries });
     setPendingUndo(null);
   }, [pendingUndo, dispatch]);
+
+  const dismissUndo = useCallback(() => setPendingUndo(null), []);
 
   return (
     <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] gap-3 overflow-hidden p-3 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)_auto] md:gap-4 md:p-4 md:[grid-template-areas:'aside_main'_'aside_footer']">
@@ -140,6 +137,7 @@ function App() {
         <AddTask onAdd={addTasks} />
 
         <TaskList
+          ref={taskListRef}
           tasks={visibleTask}
           onToggle={toggleTask}
           onRemove={removeTask}
@@ -149,7 +147,14 @@ function App() {
 
       <Footer className="md:[grid-area:footer]" />
 
-      {pendingUndo && <UndoToast message={pendingUndo.message} onUndo={undo} />}
+      {pendingUndo && (
+        <UndoToast
+          key={pendingUndo.entries[0].task.id}
+          message={pendingUndo.message}
+          onUndo={undo}
+          onDismiss={dismissUndo}
+        />
+      )}
     </div>
   );
 }
