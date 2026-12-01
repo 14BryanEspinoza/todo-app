@@ -12,7 +12,7 @@ export const Footer = ({ className }: Props) => {
         "Programa no para resolver problemas, sino para crear soluciones."
       </p>
 
-      <div className="flex gap-4 md:gap-6">
+      <div className="flex gap-3 md:gap-5">
         {socialNetworks.map((link) => (
           <Link
             key={link.label}

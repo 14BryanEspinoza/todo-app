@@ -35,7 +35,7 @@ export const Aside = ({
   return (
     <aside
       id="app-aside"
-      className={`flex flex-col gap-3 overflow-y-auto rounded-xl border border-border bg-surface p-3 panel-shadow transition-[width] duration-300 md:h-full md:gap-4 md:p-4 ${isCollapsed ? 'md:w-16' : 'md:w-60 lg:w-72'} ${className}`}
+      className={`flex max-h-[45dvh] scroll-thin flex-col gap-3 overflow-y-auto rounded-xl border border-border bg-surface p-3 panel-shadow transition-[width] duration-300 md:h-full md:max-h-none md:gap-4 md:p-4 ${isCollapsed ? 'md:w-16' : 'md:w-60 lg:w-72'} ${className}`}
     >
       <Title
         isCollapsed={isCollapsed}

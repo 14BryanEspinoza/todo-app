@@ -8,10 +8,12 @@ export const Header = () => {
       <div className="flex min-w-0 flex-col gap-1">
         <Time
           date={dateLong({ date: new Date() })}
-          className="text-sm font-bold md:text-base"
+          className="text-xs font-bold md:text-sm"
         />
 
-        <p className="text-xs text-text-muted md:text-sm">Lista de tareas</p>
+        <p className="hidden text-xs text-text-muted md:block md:text-sm">
+          Lista de tareas
+        </p>
       </div>
 
       <ToggleTheme />
