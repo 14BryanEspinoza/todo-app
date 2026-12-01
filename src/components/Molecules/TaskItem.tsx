@@ -13,13 +13,14 @@ import {
   type TaskId,
   type TaskPriority,
 } from '@models';
-import { dateDue, isOverdue, priorityContent, priorityLabel } from '@utils';
+import { dateDue, isOverdue, priorityLabel } from '@utils';
 import { GrTrash } from 'react-icons/gr';
 import {
   MdOutlineCheckBox,
   MdOutlineCheckBoxOutlineBlank,
 } from 'react-icons/md';
 import { Button } from '@components/Atoms';
+import { PrioritySelect } from '@components/Molecules/PrioritySelect';
 
 interface Props {
   task: Task;
@@ -166,20 +167,11 @@ export const TaskItem = memo(function TaskItem({
           />
 
           <div className="flex flex-wrap items-center gap-2">
-            <select
+            <PrioritySelect
               value={draftPriority}
-              onChange={(event) =>
-                setDraftPriority(event.target.value as TaskPriority)
-              }
-              aria-label={`Editar prioridad: ${task.title}`}
-              className="rounded-md border border-border bg-field px-2 py-1 text-sm text-text transition-colors focus:border-border-focus"
-            >
-              {priorityContent.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
+              onChange={setDraftPriority}
+              ariaLabel={`Editar prioridad: ${task.title}`}
+            />
 
             <input
               type="date"

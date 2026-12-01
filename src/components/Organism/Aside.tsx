@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Task, TaskFilter } from '@models';
-import { dateShort } from '@utils';
+import { countTasks, dateShort } from '@utils';
 import {
   ClearCompleted,
   Filters,
@@ -30,7 +30,7 @@ export const Aside = ({
   className,
 }: Props) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const completedCount = tasks.filter((task) => task.completed).length;
+  const { completed: completedCount } = countTasks(tasks);
 
   return (
     <aside

@@ -1,4 +1,5 @@
 import type { Task } from '@models';
+import { countTasks } from '@utils';
 import { FaTasks } from 'react-icons/fa';
 import { IoCheckmarkDone } from 'react-icons/io5';
 import { MdOutlineIndeterminateCheckBox } from 'react-icons/md';
@@ -9,9 +10,7 @@ interface Props {
 }
 
 export const Statistics = ({ tasks }: Props) => {
-  const total = tasks.length;
-  const completed = tasks.filter((task) => task.completed).length;
-  const pending = total - completed;
+  const { total, completed, pending } = countTasks(tasks);
 
   return (
     <div className="grid grid-cols-3 gap-2 md:flex md:flex-col md:gap-2">

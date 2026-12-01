@@ -1,7 +1,7 @@
 import { useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { taskSchema, type NewTaskInput, type TaskPriority } from '@models';
-import { priorityContent } from '@utils';
 import { Button, Input } from '@components/Atoms';
+import { PrioritySelect } from '@components/Molecules/PrioritySelect';
 
 interface Props {
   onAdd: (input: NewTaskInput) => void;
@@ -67,17 +67,7 @@ export const AddTask = ({ onAdd }: Props) => {
       <div className="mt-2 flex flex-wrap items-center gap-4">
         <label className="flex items-center gap-2 text-sm text-text-muted">
           Prioridad
-          <select
-            value={priority}
-            onChange={(e) => setPriority(e.target.value as TaskPriority)}
-            className="rounded-lg border border-border bg-field px-2 py-1 text-sm text-text transition-colors focus:border-border-focus"
-          >
-            {priorityContent.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.label}
-              </option>
-            ))}
-          </select>
+          <PrioritySelect value={priority} onChange={setPriority} />
         </label>
 
         <label className="flex items-center gap-2 text-sm text-text-muted">

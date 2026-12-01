@@ -1,6 +1,7 @@
 export * from './AddTask';
 export * from './ClearCompleted';
 export * from './Filters';
+export * from './PrioritySelect';
 export * from './SearchBar';
 export * from './SortTasks';
 export * from './Statistics';

@@ -1,3 +1,4 @@
+export * from './countTasks';
 export * from './filtersContent';
 export * from './isOverdue';
 export * from './priorityContent';
