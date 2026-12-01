@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { Task } from './task';
 
 export const taskSchema = z.object({
   title: z
@@ -25,9 +26,7 @@ export const storedTaskSchema = z.object({
   completed: z.boolean(),
   createdAt: z.string(),
   priority: taskPrioritySchema,
-  dueDate: z.string().optional(),
-});
+  dueDate: z.iso.date().optional(),
+}) satisfies z.ZodType<Task>;
 
 export const storedTasksSchema = z.array(storedTaskSchema);
-
-export type TaskFormValue = z.infer<typeof taskSchema>;
