@@ -28,5 +28,8 @@ jobs:
       - name: Check Prettier formatting
         run: pnpm exec prettier --check .
 
+      - name: Run Tests
+        run: pnpm test
+
       - name: Check TypeScript & Build Vite
         run: pnpm build
