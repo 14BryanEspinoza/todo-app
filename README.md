@@ -7,11 +7,12 @@ A task list with filters, search, priority, due dates and a light/dark theme. Ev
 ## Features
 
 - Add tasks with a priority (low, medium, high) and an optional due date.
-- Edit a title in place: `Enter` saves, `Escape` cancels.
-- Complete, delete, and undo the last deletion from a 5-second toast.
+- Edit a title in place: `Enter` saves, `Escape` cancels. Priority and due date are edited inline too, and the due date can be cleared.
+- Complete, delete, and undo the last deletion from a 5-second toast. The same toast also undoes a clear-completed.
 - Clear every completed task at once.
-- Filter by all, active or completed, and search text ignoring accents and case.
-- Pending and completed counters.
+- Filter by all, active, completed or overdue, and search text ignoring accents and case.
+- Sort by most recent, priority or due date.
+- Total, pending and completed counters.
 - Light and dark theme, applied before the first render from the stored preference.
 - `localStorage` persistence with automatic migration from previous data shapes.
 - Usable from 375 px up: on narrow screens the sidebar spans the full width instead of squeezing the content.
@@ -64,11 +65,11 @@ src/
 
 ## Design decisions
 
-**Task state lives in a reducer.** `tasksReducer` is a pure function with named actions (`task/add`, `task/toggle`, `task/update`, `task/remove`, `task/restore`, `task/clear-completed`). It does not need React to run, and a new action has exactly one place to be written.
+**Task state lives in a reducer.** `tasksReducer` is a pure function with named actions (`task/add`, `task/toggle`, `task/update`, `task/remove`, `task/restore`, `task/clear-completed`). It does not need React to run, and a new action has exactly one place to be written. The `id` and `createdAt` of a new task are produced at the dispatch site, so the reducer touches neither `crypto` nor `Date`, and the switch is exhaustive so a new action cannot be added without handling it.
 
 **Persistence does not clobber data on mount.** `useTasks` writes to `localStorage` after every change, but not on the first render. A corrupted stored payload is discarded in memory and is not overwritten on disk until the user makes a real change.
 
-**Storage is versioned.** The key is `todo-app/tasks:v2`. On read, if `v2` is missing, `v1` is validated with the old schema, given the default priority, written to `v2`, and then removed. Migrating on read means no task is lost and the old key only disappears after the new write succeeds.
+**Storage is versioned.** The key is `todo-app/tasks:v2`, and migration is a single `v1`→`v2` hop done on read: the `v1` payload is validated with the old schema and given the default priority, then written to `v2`. The legacy key is removed only when that write succeeds, so a failed write leaves the old copy intact.
 
 **Stored data is validated with Zod.** A payload that does not match the schema is discarded instead of crashing the app. Same rule for forms: adding and editing share `taskSchema`.
 
@@ -77,6 +78,8 @@ src/
 **Colors and shadows are tokens.** They live in `@theme` inside `style.css`, and the light theme overrides them through `[data-theme='light']`. Shadows use a real CSS variable instead of Tailwind's `--shadow-*`, because that utility inlines the color and cannot be swapped per theme.
 
 **Components have one responsibility each.** `App` owns the filter, the search term and the last removed task. `TaskItem` owns its own editing state. `TaskList` and `Aside` take props and report upwards.
+
+**Accessibility is part of the UI.** Icon-only links are named after their network, an overdue date is announced as "Vencida" instead of relying on colour alone, and focus moves to the task list after a delete so it never falls back to the body.
 
 ## Author
 
