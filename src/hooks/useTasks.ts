@@ -3,7 +3,11 @@ import { loadTasks, saveTasks } from '@utils';
 import { tasksReducer } from '@reducers/tasksReducer';
 
 export const useTasks = () => {
-  const [tasks, dispatch] = useReducer(tasksReducer, undefined, loadTasks);
+  const [tasks, dispatch] = useReducer(
+    tasksReducer,
+    undefined,
+    () => loadTasks().tasks,
+  );
   const lastSavedTasks = useRef(tasks);
 
   useEffect(() => {

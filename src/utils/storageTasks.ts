@@ -3,28 +3,28 @@ import { storedTasksSchema, storedTasksSchemaV1, type Task } from '@models';
 const STORAGE_KEY = 'todo-app/tasks:v2';
 const LEGACY_STORAGE_KEY = 'todo-app/tasks:v1';
 
-const migrateLegacyTasks = (): Task[] => {
+export interface LoadedTasks {
+  tasks: Task[];
+  pendingMigration: Task[] | null;
+}
+
+const readLegacyTasks = (): Task[] | null => {
   const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
 
-  if (!raw) return [];
+  if (!raw) return null;
 
   const parsed: unknown = JSON.parse(raw);
   const result = storedTasksSchemaV1.safeParse(parsed);
 
-  if (!result.success) return [];
+  if (!result.success) return null;
 
-  const migrated = result.data.map((task) => ({
+  return result.data.map((task) => ({
     ...task,
     priority: 'medium' as const,
   }));
-
-  saveTasks(migrated);
-  localStorage.removeItem(LEGACY_STORAGE_KEY);
-
-  return migrated;
 };
 
-export const loadTasks = (): Task[] => {
+export const loadTasks = (): LoadedTasks => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
 
@@ -32,19 +32,38 @@ export const loadTasks = (): Task[] => {
       const parsed: unknown = JSON.parse(raw);
       const result = storedTasksSchema.safeParse(parsed);
 
-      return result.success ? result.data : [];
+      return {
+        tasks: result.success ? result.data : [],
+        pendingMigration: null,
+      };
     }
 
-    return migrateLegacyTasks();
+    const migrated = readLegacyTasks();
+
+    return migrated
+      ? { tasks: migrated, pendingMigration: migrated }
+      : { tasks: [], pendingMigration: null };
   } catch {
-    return [];
+    return { tasks: [], pendingMigration: null };
   }
 };
 
-export const saveTasks = (tasks: Task[]): void => {
+export const saveTasks = (tasks: Task[]): boolean => {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+
+    return true;
   } catch (e) {
     console.warn('No se pudieron guardar las tareas', e);
+
+    return false;
   }
+};
+
+export const commitMigration = (migrated: Task[]): boolean => {
+  if (!saveTasks(migrated)) return false;
+
+  localStorage.removeItem(LEGACY_STORAGE_KEY);
+
+  return true;
 };
