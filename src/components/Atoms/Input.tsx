@@ -7,11 +7,11 @@ interface Props extends ComponentPropsWithoutRef<'input'> {
 }
 
 const styleBase =
-  'text-sm border-border rounded-xl bg-bg/80 w-full border px-4 py-2';
+  'w-full rounded-xl border border-border bg-field px-4 py-2 text-sm text-text transition-colors placeholder:text-text-muted/70 focus:border-border-focus';
 
 export const Input = ({ id, label, className = '', ...rest }: Props) => {
   return (
-    <div className="flex w-full flex-col text-center">
+    <div className="flex w-full flex-col">
       <label htmlFor={id} className="sr-only">
         {label}
       </label>
