@@ -6,3 +6,4 @@ export * from './Statistics';
 export * from './TaskItem';
 export * from './Title';
 export * from './ToggleTheme';
+export * from './UndoToast';

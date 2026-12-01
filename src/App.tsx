@@ -1,8 +1,15 @@
-import { useState } from 'react';
-import { type TaskFilter, type TaskId } from '@models';
+import { useEffect, useState } from 'react';
+import { type Task, type TaskFilter, type TaskId } from '@models';
 import { normalizeText } from '@utils';
 import { useTasks } from '@/hooks/useTasks';
-import { AddTask, Aside, Footer, Header, TaskList } from '@components';
+import {
+  AddTask,
+  Aside,
+  Footer,
+  Header,
+  TaskList,
+  UndoToast,
+} from '@components';
 
 const template = "[grid-template-areas:'aside_main'_'aside_footer']";
 
@@ -10,6 +17,18 @@ function App() {
   const { tasks, dispatch } = useTasks();
   const [filter, setFilter] = useState<TaskFilter>('all');
   const [search, setSearch] = useState('');
+  const [lastRemoved, setLastRemoved] = useState<{
+    task: Task;
+    index: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!lastRemoved) return;
+
+    const timer = setTimeout(() => setLastRemoved(null), 5000);
+
+    return () => clearTimeout(timer);
+  }, [lastRemoved]);
 
   const normalizedSearch = normalizeText(search.trim());
 
@@ -25,12 +44,30 @@ function App() {
 
   const addTasks = (title: string) => dispatch({ type: 'task/add', title });
 
-  const removeTask = (id: TaskId) => dispatch({ type: 'task/remove', id });
+  const removeTask = (id: TaskId) => {
+    const task = tasks.find((item) => item.id === id);
+
+    if (!task) return;
+
+    setLastRemoved({ task, index: tasks.indexOf(task) });
+    dispatch({ type: 'task/remove', id });
+  };
 
   const editTask = (id: TaskId, title: string) =>
     dispatch({ type: 'task/update', id, title });
 
   const clearCompleted = () => dispatch({ type: 'task/clear-completed' });
+
+  const undoRemove = () => {
+    if (!lastRemoved) return;
+
+    dispatch({
+      type: 'task/restore',
+      task: lastRemoved.task,
+      index: lastRemoved.index,
+    });
+    setLastRemoved(null);
+  };
 
   return (
     <div
@@ -60,6 +97,10 @@ function App() {
       </main>
 
       <Footer className="m-4 [grid-area:footer]" />
+
+      {lastRemoved && (
+        <UndoToast message="Tarea eliminada" onUndo={undoRemove} />
+      )}
     </div>
   );
 }
