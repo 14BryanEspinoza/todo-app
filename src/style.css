@@ -26,6 +26,9 @@
 
 :root {
   color-scheme: dark;
+
+  --panel-shadow:
+    0 10px 15px -3px rgb(2 6 23 / 0.35), 0 4px 6px -4px rgb(2 6 23 / 0.35);
 }
 
 [data-theme='light'] {
@@ -49,6 +52,14 @@
   --color-warning: #b45309;
 
   --color-focus: #4f46e5;
+
+  --panel-shadow:
+    0 10px 15px -3px rgb(100 116 139 / 0.25),
+    0 4px 6px -4px rgb(100 116 139 / 0.25);
+}
+
+@utility panel-shadow {
+  box-shadow: var(--panel-shadow);
 }
 
 body {
