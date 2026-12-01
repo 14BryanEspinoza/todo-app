@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
 import { useTasks } from './useTasks';
 
-const STORAGE_KEY = 'todo-app/tasks:v1';
+const STORAGE_KEY = 'todo-app/tasks:v2';
 
 describe('useTasks', () => {
   beforeEach(() => {
@@ -21,7 +21,10 @@ describe('useTasks', () => {
     const { result } = renderHook(() => useTasks());
 
     act(() => {
-      result.current.dispatch({ type: 'task/add', title: 'Comprar pan' });
+      result.current.dispatch({
+        type: 'task/add',
+        input: { title: 'Comprar pan', priority: 'medium' },
+      });
     });
 
     const stored: unknown = JSON.parse(
