@@ -6,9 +6,10 @@ interface Props {
   tasks: Task[];
   onToggle: (id: TaskId) => void;
   onRemove: (id: TaskId) => void;
+  onEdit: (id: TaskId, title: string) => void;
 }
 
-export const TaskList = ({ tasks, onToggle, onRemove }: Props) => {
+export const TaskList = ({ tasks, onToggle, onRemove, onEdit }: Props) => {
   return (
     <div className="h-[57dvh] overflow-y-auto">
       {tasks.length === 0 ? (
@@ -24,6 +25,7 @@ export const TaskList = ({ tasks, onToggle, onRemove }: Props) => {
               task={task}
               onToggle={onToggle}
               onRemove={onRemove}
+              onEdit={onEdit}
             />
           ))}
         </ul>
