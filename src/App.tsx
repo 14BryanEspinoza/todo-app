@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { type Task, type TaskFilter, type TaskId } from '@models';
+import { normalizeText } from '@utils';
 import { usePersistedTasks } from '@/hooks/usePersistedTasks';
 import { AddTask, Aside, Footer, Header, TaskList } from '@components';
 
@@ -10,7 +11,7 @@ function App() {
   const [filter, setFilter] = useState<TaskFilter>('all');
   const [search, setSearch] = useState('');
 
-  const normalizeSearch = search.trim().toLocaleLowerCase();
+  const normalizedSearch = normalizeText(search.trim());
 
   const visibleTask = tasks
     .filter((task) => {
@@ -18,7 +19,7 @@ function App() {
       if (filter === 'completed') return task.completed;
       return true;
     })
-    .filter((task) => task.title.toLocaleLowerCase().includes(normalizeSearch));
+    .filter((task) => normalizeText(task.title).includes(normalizedSearch));
 
   const toggleTask = (id: TaskId) => {
     setTasks((prev) =>
