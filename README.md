@@ -1,86 +1,145 @@
 # Todo App
 
-A task list with filters, search, priority, due dates and a light/dark theme. Everything is stored in the browser — no backend, no accounts.
+[![CI](https://github.com/14BryanEspinoza/todo-app/actions/workflows/ci.yml/badge.svg)](https://github.com/14BryanEspinoza/todo-app/actions/workflows/ci.yml)
+[![Deploy](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)](https://todo-app-seven-mu-97.vercel.app/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Demo:** https://todo-app-seven-mu-97.vercel.app/
+> Gestor de tareas moderno construido con **React 19**, **TypeScript** y **Tailwind CSS v4**: filtros inteligentes, búsqueda sin acentos, prioridades, fechas de vencimiento, tema claro/oscuro, respaldos JSON y persistencia en `localStorage` validada con **Zod**.
 
-## Features
+![Preview](public/og-image.png)
 
-- Add tasks with a priority (low, medium, high) and an optional due date.
-- Edit a title in place: `Enter` saves, `Escape` cancels. Priority and due date are edited inline too, and the due date can be cleared.
-- Complete, delete, and undo the last deletion from a 5-second toast. The same toast also undoes a clear-completed.
-- Clear every completed task at once.
-- Filter by all, active, completed or overdue, and search text ignoring accents and case.
-- Sort by most recent, priority or due date.
-- Total, pending and completed counters.
-- Light and dark theme, applied before the first render from the stored preference.
-- `localStorage` persistence with automatic migration from previous data shapes.
-- Usable from 375 px up: on narrow screens the sidebar spans the full width instead of squeezing the content.
+---
 
-## Stack
+## 🌐 Demo en vivo
 
-| Tool                  | Role                                                  |
-| --------------------- | ----------------------------------------------------- |
-| React 19 + TypeScript | UI and types                                          |
-| Vite                  | Dev server and build                                  |
-| Tailwind CSS v4       | Styles and theme tokens                               |
-| Zod                   | Form and stored-data validation                       |
-| ESLint + Prettier     | Linting and formatting, enforced by a pre-commit hook |
+**<https://todo-app-seven-mu-97.vercel.app/>**
 
-## Getting started
+---
 
-Requires Node 22 and pnpm 12.
+## 🚀 Inicio rápido
 
 ```bash
-pnpm install
-pnpm dev
+pnpm install   # instalar dependencias
+pnpm dev       # desarrollo local → http://localhost:5173
+pnpm preview   # previsualizar el build
 ```
 
-## Scripts
+**Verificación** — los checks de CI deben pasar en `0`:
 
-| Command        | What it does                    |
-| -------------- | ------------------------------- |
-| `pnpm dev`     | Dev server                      |
-| `pnpm build`   | Type check and production build |
-| `pnpm preview` | Serve the production build      |
-| `pnpm lint`    | ESLint                          |
-| `pnpm format`  | Prettier over the whole project |
-
-The same checks run in CI on every pull request and on `main`.
-
-## Structure
-
+```bash
+pnpm exec tsc -b               # Type check (TypeScript)
+pnpm lint --max-warnings=0     # ESLint
+pnpm exec prettier --check .   # Prettier
+pnpm build                     # Build de producción
 ```
+
+> **Entorno requerido:** Node 22 y pnpm 12 (`packageManager` en `package.json`).
+
+---
+
+## ✨ Características
+
+- **Gestión completa de tareas** — creación con prioridad (`low`, `medium`, `high`) y fecha de vencimiento opcional, edición inline (`Enter` guarda, `Escape` cancela) y botón dedicado de edición.
+- **Deshacer eliminaciones** — toast de 5 segundos (pausable con hover o foco) para revertir tanto el borrado individual como la limpieza de completadas.
+- **Filtros, búsqueda y ordenamiento** — vistas por `todas`, `activas`, `completadas` y `vencidas`; búsqueda insensible a acentos y mayúsculas; orden por recientes, prioridad o fecha de vencimiento.
+- **Estadísticas y barra de progreso** — contadores en tiempo real (totales, completadas, pendientes) y progreso porcentual visual en el panel lateral.
+- **Persistencia segura y migración** — almacenamiento versionado en `localStorage` (`todo-app/tasks:v2`) con migración automática `v1 → v2` y validación estricta con **Zod**.
+- **Sincronización entre pestañas** — actualización en tiempo real mediante el evento `storage` del navegador.
+- **Respaldos JSON y datos de ejemplo** — exportación e importación de archivos `.json` validados con Zod, más cargador de tareas de ejemplo en el estado vacío inicial.
+- **Atajos de teclado** — `/` o `Ctrl/Cmd + K` para enfocar la búsqueda y `n` para ir directo al campo de nueva tarea.
+- **Tema claro y oscuro** — detección automática de preferencia del sistema (`prefers-color-scheme`) y aplicación antes del primer render para evitar parpadeos.
+
+---
+
+## 📁 Estructura del proyecto
+
+```text
 src/
-  components/
-    Atoms/        Button, Input, Time, Badged, Link
-    Molecules/    AddTask, TaskItem, Filters, SearchBar, Statistics, ...
-    Organism/     Aside, Header, TaskList, Footer
-  context/        Theme: context, provider and hook in separate files
-  hooks/          useTasks: reducer plus persistence
-  models/         Types and Zod schemas
-  reducers/       tasksReducer: a pure function holding every action
-  utils/          Storage, search, date formatting and UI copy
+├── components/
+│   ├── Atoms/          # Button, Input, Time, Badged, Link
+│   ├── Molecules/      # AddTask, BackupActions, Filters, SearchBar, Statistics, TaskItem, UndoToast...
+│   └── Organisms/      # Aside, Header, TaskList, Footer
+├── context/            # ThemeContext, ThemeProvider y useTheme en archivos separados (Fast Refresh)
+├── hooks/              # useTasks: reducer, persistencia y sincronización entre pestañas
+├── models/             # Tipos TypeScript y esquemas Zod (taskSchema, storedTasksSchema)
+├── reducers/           # tasksReducer: función pura y exhaustiva con acciones tipadas
+├── utils/              # Storage, migración, ordenamiento, búsqueda, formato de fechas y datos demo
+├── App.tsx             # Estado de filtros, búsqueda, atajos de teclado y undo
+├── main.tsx            # Punto de entrada
+└── style.css           # Tokens de Tailwind CSS v4, gradientes y micro-animaciones
+public/
+├── favicon.png
+└── og-image.png        # Imagen Open Graph / Twitter Card
 ```
 
-## Design decisions
+---
 
-**Task state lives in a reducer.** `tasksReducer` is a pure function with named actions (`task/add`, `task/toggle`, `task/update`, `task/remove`, `task/restore`, `task/clear-completed`). It does not need React to run, and a new action has exactly one place to be written. The `id` and `createdAt` of a new task are produced at the dispatch site, so the reducer touches neither `crypto` nor `Date`, and the switch is exhaustive so a new action cannot be added without handling it.
+## 🛠️ Comandos
 
-**Persistence does not clobber data on mount.** `useTasks` writes to `localStorage` after every change, but not on the first render. A corrupted stored payload is discarded in memory and is not overwritten on disk until the user makes a real change.
+```bash
+# Instalar dependencias (pnpm)
+pnpm install
 
-**Storage is versioned.** The key is `todo-app/tasks:v2`, and migration is a single `v1`→`v2` hop done on read: the `v1` payload is validated with the old schema and given the default priority, then written to `v2`. The legacy key is removed only when that write succeeds, so a failed write leaves the old copy intact.
+# Desarrollo local
+pnpm dev
 
-**Stored data is validated with Zod.** A payload that does not match the schema is discarded instead of crashing the app. Same rule for forms: adding and editing share `taskSchema`.
+# Build de producción (tsc -b + vite build)
+pnpm build
 
-**The theme context is split across three files.** `themeContext`, `ThemeProvider` and `useTheme` are separate so Vite's Fast Refresh keeps working; it warns when a module exports both components and hooks.
+# Preview del build local
+pnpm preview
 
-**Colors and shadows are tokens.** They live in `@theme` inside `style.css`, and the light theme overrides them through `[data-theme='light']`. Shadows use a real CSS variable instead of Tailwind's `--shadow-*`, because that utility inlines the color and cannot be swapped per theme.
+# Linter
+pnpm lint
 
-**Components have one responsibility each.** `App` owns the filter, the search term and the last removed task. `TaskItem` owns its own editing state. `TaskList` and `Aside` take props and report upwards.
+# Formateo completo
+pnpm format
+```
 
-**Accessibility is part of the UI.** Icon-only links are named after their network, an overdue date is announced as "Vencida" instead of relying on colour alone, and focus moves to the task list after a delete so it never falls back to the body.
+---
 
-## Author
+## 🌐 Despliegue y CI
 
-[14BryanEspinoza](https://github.com/14BryanEspinoza)
+- **CI** (`.github/workflows/ci.yml`) — ejecuta `tsc -b`, `eslint --max-warnings=0`, `prettier --check .` y `pnpm build` en cada push y PR a `main`.
+- **Vercel** — despliegue continuo conectado al repositorio con `vercel.json` configurado para headers de seguridad (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`) y caché inmutable para `/assets/*`.
+
+URL final: **<https://todo-app-seven-mu-97.vercel.app/>**
+
+---
+
+## 🧠 Decisiones de diseño
+
+- **Estado en reducer puro (`tasksReducer`)**: maneja `task/add`, `task/toggle`, `task/update`, `task/remove`, `task/restore`, `task/clear-completed` y `task/replace` con verificación exhaustiva en TypeScript.
+- **Sin sobrescritura accidental en mount**: `useTasks` no escribe en `localStorage` durante el primer render, evitando destruir datos corruptos o pendientes de migración antes de una acción real del usuario.
+- **Validación compartida con Zod**: formularios (`taskSchema`) y almacenamiento (`storedTasksSchema`) validan de forma estricta la estructura de las tareas.
+- **Tokens CSS-first**: colores, sombras y brillos ambientales viven en `@theme` y `[data-theme='light']` dentro de `src/style.css`.
+
+---
+
+## ♿ Accesibilidad
+
+- **Anillos de enfoque visibles** (`:focus-visible`) en toda la interfaz y retorno automático del foco a la lista al eliminar tareas.
+- **Lectores de pantalla**: avisos con `role="status"` y `aria-live="polite"`, etiquetas `sr-only` para tareas vencidas (`"Vencida"`) y botones con `aria-label` descriptivo.
+- **`prefers-reduced-motion`**: animaciones y transiciones se reducen automáticamente si el sistema lo solicita.
+- **Responsive desde 375 px**: diseño fluido en móvil y panel lateral colapsable en escritorio.
+
+---
+
+## 🔧 Stack técnico
+
+| Herramienta         | Versión | Uso                                                         |
+| ------------------- | ------- | ----------------------------------------------------------- |
+| React               | 19.x    | Interfaz de usuario y estado                                |
+| TypeScript          | 5.8     | Tipado estricto                                             |
+| Vite                | 8.x     | Servidor de desarrollo y bundler                            |
+| Tailwind CSS        | 4.x     | Estilos utility-first y design tokens (`@tailwindcss/vite`) |
+| Zod                 | 4.x     | Validación de formularios, backups y `localStorage`         |
+| react-icons         | 5.x     | Iconografía                                                 |
+| ESLint + Prettier   | 10 / 3  | Linting y formateo automático                               |
+| Husky / lint-staged | 9 / 17  | Hooks de pre-commit                                         |
+
+---
+
+## 📝 Licencia
+
+MIT — libre para uso personal y educativo. Autor: [14BryanEspinoza](https://github.com/14BryanEspinoza).
