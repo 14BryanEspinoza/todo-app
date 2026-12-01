@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import type { Task } from '@models';
+import { useEffect, useReducer, useRef } from 'react';
 import { loadTasks, saveTasks } from '@utils';
+import { tasksReducer } from '@/reducers/tasksReducer';
 
 /**
  * Owns the task list and keeps it in sync with localStorage.
@@ -10,8 +10,8 @@ import { loadTasks, saveTasks } from '@utils';
  * back. Without this guard, a corrupted payload that `loadTasks` rejects would
  * be overwritten with `[]` on mount, destroying the user's data.
  */
-export const usePersistedTasks = () => {
-  const [tasks, setTasks] = useState<Task[]>(loadTasks);
+export const useTasks = () => {
+  const [tasks, dispatch] = useReducer(tasksReducer, undefined, loadTasks);
   const lastSavedTasks = useRef(tasks);
 
   useEffect(() => {
@@ -21,5 +21,5 @@ export const usePersistedTasks = () => {
     saveTasks(tasks);
   }, [tasks]);
 
-  return [tasks, setTasks] as const;
+  return { tasks, dispatch };
 };

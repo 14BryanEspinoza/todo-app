@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { type Task, type TaskFilter, type TaskId } from '@models';
+import { type TaskFilter, type TaskId } from '@models';
 import { normalizeText } from '@utils';
-import { usePersistedTasks } from '@/hooks/usePersistedTasks';
+import { useTasks } from '@/hooks/useTasks';
 import { AddTask, Aside, Footer, Header, TaskList } from '@components';
 
 const template = "[grid-template-areas:'aside_main'_'aside_footer']";
 
 function App() {
-  const [tasks, setTasks] = usePersistedTasks();
+  const { tasks, dispatch } = useTasks();
   const [filter, setFilter] = useState<TaskFilter>('all');
   const [search, setSearch] = useState('');
 
@@ -21,28 +21,11 @@ function App() {
     })
     .filter((task) => normalizeText(task.title).includes(normalizedSearch));
 
-  const toggleTask = (id: TaskId) => {
-    setTasks((prev) =>
-      prev.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task,
-      ),
-    );
-  };
+  const toggleTask = (id: TaskId) => dispatch({ type: 'task/toggle', id });
 
-  const addTasks = (title: string) => {
-    const newTask: Task = {
-      id: crypto.randomUUID(),
-      title,
-      completed: false,
-      createdAt: new Date().toISOString(),
-    };
+  const addTasks = (title: string) => dispatch({ type: 'task/add', title });
 
-    setTasks((prev) => [newTask, ...prev]);
-  };
-
-  const removeTask = (id: TaskId) => {
-    setTasks((prev) => prev.filter((task) => task.id !== id));
-  };
+  const removeTask = (id: TaskId) => dispatch({ type: 'task/remove', id });
 
   return (
     <div
