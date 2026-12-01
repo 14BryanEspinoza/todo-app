@@ -4,14 +4,16 @@ import {
   type Task,
   type TaskFilter,
   type TaskId,
+  type TaskSort,
 } from '@models';
-import { normalizeText } from '@utils';
+import { normalizeText, sortTasks } from '@utils';
 import { useTasks } from '@hooks/useTasks';
 import {
   AddTask,
   Aside,
   Footer,
   Header,
+  SortTasks,
   TaskList,
   UndoToast,
 } from '@components';
@@ -19,6 +21,7 @@ import {
 function App() {
   const { tasks, dispatch } = useTasks();
   const [filter, setFilter] = useState<TaskFilter>('all');
+  const [sort, setSort] = useState<TaskSort>('recent');
   const [search, setSearch] = useState('');
   const [lastRemoved, setLastRemoved] = useState<{
     task: Task;
@@ -35,13 +38,16 @@ function App() {
 
   const normalizedSearch = normalizeText(search.trim());
 
-  const visibleTask = tasks
-    .filter((task) => {
-      if (filter === 'active') return !task.completed;
-      if (filter === 'completed') return task.completed;
-      return true;
-    })
-    .filter((task) => normalizeText(task.title).includes(normalizedSearch));
+  const visibleTask = sortTasks(
+    tasks
+      .filter((task) => {
+        if (filter === 'active') return !task.completed;
+        if (filter === 'completed') return task.completed;
+        return true;
+      })
+      .filter((task) => normalizeText(task.title).includes(normalizedSearch)),
+    sort,
+  );
 
   const toggleTask = (id: TaskId) => dispatch({ type: 'task/toggle', id });
 
@@ -89,6 +95,8 @@ function App() {
         <Header />
 
         <AddTask onAdd={addTasks} />
+
+        <SortTasks value={sort} onChange={setSort} />
 
         <TaskList
           tasks={visibleTask}

@@ -2,6 +2,7 @@ export * from './AddTask';
 export * from './ClearCompleted';
 export * from './Filters';
 export * from './SearchBar';
+export * from './SortTasks';
 export * from './Statistics';
 export * from './TaskItem';
 export * from './Title';
