@@ -6,7 +6,7 @@ import {
   type TaskId,
 } from '@models';
 import { normalizeText } from '@utils';
-import { useTasks } from '@/hooks/useTasks';
+import { useTasks } from '@hooks/useTasks';
 import {
   AddTask,
   Aside,

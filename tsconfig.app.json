@@ -28,8 +28,11 @@
       "@/*": ["./src/*"],
       "@components": ["./src/components/index.ts"],
       "@components/*": ["./src/components/*"],
+      "@context/*": ["./src/context/*"],
+      "@hooks/*": ["./src/hooks/*"],
       "@models": ["./src/models/index.ts"],
       "@models/*": ["./src/models/*"],
+      "@reducers/*": ["./src/reducers/*"],
       "@utils": ["./src/utils/index.ts"],
       "@utils/*": ["./src/utils/*"]
     }
