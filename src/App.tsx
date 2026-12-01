@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   type NewTaskInput,
   type Task,
@@ -119,6 +119,37 @@ function App() {
   }, [pendingUndo, dispatch]);
 
   const dismissUndo = useCallback(() => setPendingUndo(null), []);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const isEditable =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        target?.isContentEditable;
+
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        document.getElementById('task-search')?.focus();
+        return;
+      }
+
+      if (isEditable || event.ctrlKey || event.metaKey || event.altKey) return;
+
+      if (event.key === '/') {
+        event.preventDefault();
+        document.getElementById('task-search')?.focus();
+      } else if (event.key.toLowerCase() === 'n') {
+        event.preventDefault();
+        document.getElementById('task-add')?.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const resetFilters = useCallback(() => {
     setFilter('all');
