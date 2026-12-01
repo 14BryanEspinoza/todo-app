@@ -7,7 +7,7 @@ interface Props {
   target?: boolean;
 }
 
-const styleBase = 'transition-all duration-300 hover:scale-105 active:scale-95';
+const styleBase = 'inline-flex transition-colors duration-200';
 
 export const Link = ({ url, children, className, target }: Props) => {
   return (
