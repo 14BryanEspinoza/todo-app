@@ -13,7 +13,11 @@ const readTheme = (): Theme => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
 
-    return stored === 'light' || stored === 'dark' ? stored : 'dark';
+    if (stored === 'light' || stored === 'dark') return stored;
+
+    return window.matchMedia('(prefers-color-scheme: light)').matches
+      ? 'light'
+      : 'dark';
   } catch {
     return 'dark';
   }
