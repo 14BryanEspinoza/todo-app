@@ -1,13 +1,16 @@
 import { useState, type ChangeEvent, type SubmitEvent } from 'react';
-import { taskSchema } from '@models';
+import { taskSchema, type NewTaskInput, type TaskPriority } from '@models';
+import { priorityContent } from '@utils';
 import { Button, Input } from '@components/Atoms';
 
 interface Props {
-  onAdd: (title: string) => void;
+  onAdd: (input: NewTaskInput) => void;
 }
 
 export const AddTask = ({ onAdd }: Props) => {
   const [title, setTitle] = useState('');
+  const [priority, setPriority] = useState<TaskPriority>('medium');
+  const [dueDate, setDueDate] = useState('');
   const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
@@ -20,8 +23,14 @@ export const AddTask = ({ onAdd }: Props) => {
       return;
     }
 
-    onAdd(result.data.title);
+    onAdd({
+      title: result.data.title,
+      priority,
+      dueDate: dueDate || undefined,
+    });
     setTitle('');
+    setPriority('medium');
+    setDueDate('');
     setError(null);
   };
 
@@ -53,6 +62,33 @@ export const AddTask = ({ onAdd }: Props) => {
         >
           Agregar
         </Button>
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-center gap-4">
+        <label className="flex items-center gap-2 text-sm text-text-muted">
+          Prioridad
+          <select
+            value={priority}
+            onChange={(e) => setPriority(e.target.value as TaskPriority)}
+            className="rounded-lg border border-border bg-bg/80 px-2 py-1 text-sm text-text"
+          >
+            {priorityContent.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.label}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="flex items-center gap-2 text-sm text-text-muted">
+          Vence
+          <input
+            type="date"
+            value={dueDate}
+            onChange={(e) => setDueDate(e.target.value)}
+            className="rounded-lg border border-border bg-bg/80 px-2 py-1 text-sm text-text"
+          />
+        </label>
       </div>
 
       {error && (

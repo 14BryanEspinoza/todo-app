@@ -1,5 +1,10 @@
 import { useEffect, useState } from 'react';
-import { type Task, type TaskFilter, type TaskId } from '@models';
+import {
+  type NewTaskInput,
+  type Task,
+  type TaskFilter,
+  type TaskId,
+} from '@models';
 import { normalizeText } from '@utils';
 import { useTasks } from '@/hooks/useTasks';
 import {
@@ -40,7 +45,8 @@ function App() {
 
   const toggleTask = (id: TaskId) => dispatch({ type: 'task/toggle', id });
 
-  const addTasks = (title: string) => dispatch({ type: 'task/add', title });
+  const addTasks = (input: NewTaskInput) =>
+    dispatch({ type: 'task/add', input });
 
   const removeTask = (id: TaskId) => {
     const task = tasks.find((item) => item.id === id);
