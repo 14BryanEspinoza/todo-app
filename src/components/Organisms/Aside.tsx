@@ -46,16 +46,16 @@ export const Aside = ({
         <>
           <SearchBar value={search} onChange={onSearchChange} />
 
-          <div>
-            <h2 className="hidden text-base font-bold text-text/80 md:block">
+          <div className="flex flex-col gap-1.5">
+            <h2 className="hidden text-xs font-bold tracking-wider text-text-muted uppercase md:block">
               Filtros
             </h2>
 
             <Filters active={filter} onFilterChanged={onFilterChanged} />
           </div>
 
-          <div>
-            <h2 className="hidden text-base font-bold text-text/80 md:block">
+          <div className="flex flex-col gap-1.5">
+            <h2 className="hidden text-xs font-bold tracking-wider text-text-muted uppercase md:block">
               Estadísticas
             </h2>
 
