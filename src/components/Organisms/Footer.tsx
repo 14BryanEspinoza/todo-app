@@ -8,12 +8,8 @@ interface Props {
 export const Footer = ({ className }: Props) => {
   return (
     <footer
-      className={`flex items-center justify-between gap-4 border-t border-border/60 px-1 pt-3 ${className}`}
+      className={`flex items-center justify-between gap-4 px-4 ${className}`}
     >
-      <p className="hidden font-serif text-sm tracking-widest text-text italic md:block">
-        "Programa no para resolver problemas, sino para crear soluciones."
-      </p>
-
       <div className="flex gap-3 md:gap-5">
         {socialNetworks.map((link) => (
           <Link
@@ -23,7 +19,7 @@ export const Footer = ({ className }: Props) => {
             className="text-text hover:text-text-muted"
             target
           >
-            <link.icon className="size-5" />
+            <link.icon className="size-4" />
           </Link>
         ))}
       </div>

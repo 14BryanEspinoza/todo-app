@@ -16,7 +16,7 @@ export const Statistics = ({ tasks }: Props) => {
   return (
     <div className="flex flex-col gap-2.5">
       <div className="rounded-lg border border-border bg-field p-2.5">
-        <div className="mb-1.5 flex items-center justify-between text-xs">
+        <div className="mb-2.5 flex items-center justify-between text-xs">
           <span className="text-text-muted">Progreso</span>
           <span className="font-bold text-text">{progress}%</span>
         </div>
@@ -36,7 +36,7 @@ export const Statistics = ({ tasks }: Props) => {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 md:flex md:flex-col md:gap-2">
+      <div className="grid grid-cols-3 gap-2 md:flex md:flex-col md:gap-3 md:pl-4">
         <Badged
           icon={<FaTasks className="size-4 text-primary" />}
           label="Totales"

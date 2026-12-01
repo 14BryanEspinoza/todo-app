@@ -180,7 +180,7 @@ function App() {
         className="md:[grid-area:aside]"
       />
 
-      <main className="flex min-h-0 min-w-0 flex-col gap-4 md:gap-5 md:[grid-area:main] lg:mx-auto lg:w-full lg:max-w-4xl">
+      <main className="flex min-h-0 min-w-0 flex-col gap-4 md:gap-5 md:[grid-area:main] lg:mx-auto lg:w-full lg:max-w-5xl">
         <Header actions={<SortTasks value={sort} onChange={setSort} />} />
 
         <AddTask onAdd={addTask} />
