@@ -4,7 +4,7 @@ export type TaskAction =
   | { type: 'task/add'; input: NewTaskInput }
   | { type: 'task/toggle'; id: TaskId }
   | { type: 'task/remove'; id: TaskId }
-  | { type: 'task/update'; id: TaskId; title: string }
+  | { type: 'task/update'; id: TaskId; input: NewTaskInput }
   | { type: 'task/clear-completed' }
   | { type: 'task/restore'; task: Task; index: number };
 
@@ -31,7 +31,14 @@ export const tasksReducer = (state: Task[], action: TaskAction): Task[] => {
 
     case 'task/update':
       return state.map((task) =>
-        task.id === action.id ? { ...task, title: action.title } : task,
+        task.id === action.id
+          ? {
+              ...task,
+              title: action.input.title,
+              priority: action.input.priority,
+              dueDate: action.input.dueDate,
+            }
+          : task,
       );
 
     case 'task/clear-completed':
