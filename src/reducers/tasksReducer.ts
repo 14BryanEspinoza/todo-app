@@ -3,7 +3,8 @@ import type { Task, TaskId } from '@models';
 export type TaskAction =
   | { type: 'task/add'; title: string }
   | { type: 'task/toggle'; id: TaskId }
-  | { type: 'task/remove'; id: TaskId };
+  | { type: 'task/remove'; id: TaskId }
+  | { type: 'task/update'; id: TaskId; title: string };
 
 export const tasksReducer = (state: Task[], action: TaskAction): Task[] => {
   switch (action.type) {
@@ -25,6 +26,11 @@ export const tasksReducer = (state: Task[], action: TaskAction): Task[] => {
 
     case 'task/remove':
       return state.filter((task) => task.id !== action.id);
+
+    case 'task/update':
+      return state.map((task) =>
+        task.id === action.id ? { ...task, title: action.title } : task,
+      );
 
     default:
       return state;
