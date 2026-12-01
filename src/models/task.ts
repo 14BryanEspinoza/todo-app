@@ -18,3 +18,5 @@ export interface NewTaskInput {
 }
 
 export type TaskFilter = 'all' | 'active' | 'completed';
+
+export type TaskSort = 'recent' | 'priority' | 'dueDate';
