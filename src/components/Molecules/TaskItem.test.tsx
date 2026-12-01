@@ -9,16 +9,17 @@ const task: Task = {
   title: 'Comprar pan',
   completed: false,
   createdAt: '2026-01-01T00:00:00.000Z',
+  priority: 'medium',
 };
 
-const setup = () => {
+const setup = (overrides: Partial<Task> = {}) => {
   const onToggle = vi.fn();
   const onRemove = vi.fn();
   const onEdit = vi.fn();
 
   render(
     <TaskItem
-      task={task}
+      task={{ ...task, ...overrides }}
       onToggle={onToggle}
       onRemove={onRemove}
       onEdit={onEdit}
@@ -29,6 +30,18 @@ const setup = () => {
 };
 
 describe('TaskItem', () => {
+  it('shows the priority label', () => {
+    setup();
+
+    expect(screen.getByText('Media')).toBeInTheDocument();
+  });
+
+  it('shows the due date', () => {
+    setup({ dueDate: '2026-12-05' });
+
+    expect(screen.getByText(/dic/i)).toBeInTheDocument();
+  });
+
   it('saves the edited title on Enter', async () => {
     const { onEdit } = setup();
     const user = userEvent.setup();
