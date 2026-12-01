@@ -11,8 +11,6 @@ import {
   UndoToast,
 } from '@components';
 
-const template = "[grid-template-areas:'aside_main'_'aside_footer']";
-
 function App() {
   const { tasks, dispatch } = useTasks();
   const [filter, setFilter] = useState<TaskFilter>('all');
@@ -70,9 +68,7 @@ function App() {
   };
 
   return (
-    <div
-      className={`grid min-h-screen grid-cols-[auto_1fr] grid-rows-[1fr_auto] ${template}`}
-    >
+    <div className="grid min-h-screen grid-cols-1 grid-rows-[auto_1fr_auto] md:grid-cols-[auto_1fr] md:grid-rows-[1fr_auto] md:[grid-template-areas:'aside_main'_'aside_footer']">
       <Aside
         tasks={tasks}
         filter={filter}
@@ -80,10 +76,10 @@ function App() {
         search={search}
         onSearchChange={setSearch}
         onClearCompleted={clearCompleted}
-        className="[grid-area:aside]"
+        className="md:[grid-area:aside]"
       />
 
-      <main className="m-4 min-w-0 [grid-area:main]">
+      <main className="m-4 min-w-0 md:[grid-area:main]">
         <Header />
 
         <AddTask onAdd={addTasks} />
@@ -96,7 +92,7 @@ function App() {
         />
       </main>
 
-      <Footer className="m-4 [grid-area:footer]" />
+      <Footer className="m-4 md:[grid-area:footer]" />
 
       {lastRemoved && (
         <UndoToast message="Tarea eliminada" onUndo={undoRemove} />
