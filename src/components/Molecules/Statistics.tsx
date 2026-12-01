@@ -16,21 +16,18 @@ export const Statistics = ({ tasks }: Props) => {
   return (
     <div className="flex flex-col gap-2 p-4">
       <Badged
-        key={'total'}
         icon={<FaTasks className="size-4" />}
         label="Totales"
         value={total}
       />
 
       <Badged
-        key={'completed'}
         icon={<IoCheckmarkDone className="size-4" />}
         label="Completadas"
         value={completed}
       />
 
       <Badged
-        key={'pending'}
         icon={<MdOutlineIndeterminateCheckBox className="size-4" />}
         label="Pendientes"
         value={pending}
