@@ -1,4 +1,5 @@
 export * from './AddTask';
+export * from './BackupActions';
 export * from './ClearCompleted';
 export * from './Filters';
 export * from './PrioritySelect';

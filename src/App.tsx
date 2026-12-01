@@ -129,6 +129,13 @@ function App() {
     dispatch({ type: 'task/replace', tasks: createSampleTasks() });
   }, [dispatch]);
 
+  const importTasks = useCallback(
+    (imported: Task[]) => {
+      dispatch({ type: 'task/replace', tasks: imported });
+    },
+    [dispatch],
+  );
+
   return (
     <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] gap-3 overflow-hidden p-3 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)_auto] md:gap-4 md:p-4 md:[grid-template-areas:'aside_main'_'aside_footer']">
       <Aside
@@ -138,6 +145,7 @@ function App() {
         search={search}
         onSearchChange={setSearch}
         onClearCompleted={clearCompleted}
+        onImportTasks={importTasks}
         className="md:[grid-area:aside]"
       />
 
