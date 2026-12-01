@@ -16,6 +16,13 @@ const longFormatter = new Intl.DateTimeFormat('es-ES', {
   day: 'numeric',
 });
 
+const dueFormatter = new Intl.DateTimeFormat('es-ES', {
+  day: 'numeric',
+  month: 'short',
+});
+
 export const dateShort = ({ date }: Props) => shortFormatter.format(date);
 
 export const dateLong = ({ date }: Props) => longFormatter.format(date);
+
+export const dateDue = ({ date }: Props) => dueFormatter.format(date);
