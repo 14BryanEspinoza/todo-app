@@ -19,6 +19,7 @@ import {
 } from '@components';
 
 interface PendingUndo {
+  id: string;
   message: string;
   entries: { task: Task; index: number }[];
 }
@@ -31,7 +32,7 @@ function App() {
   const [pendingUndo, setPendingUndo] = useState<PendingUndo | null>(null);
   const taskListRef = useRef<HTMLDivElement>(null);
 
-  const visibleTask = useMemo(() => {
+  const visibleTasks = useMemo(() => {
     const normalizedSearch = normalizeText(search.trim());
 
     return sortTasks(
@@ -52,7 +53,7 @@ function App() {
     [dispatch],
   );
 
-  const addTasks = useCallback(
+  const addTask = useCallback(
     (input: NewTaskInput) =>
       dispatch({
         type: 'task/add',
@@ -68,13 +69,16 @@ function App() {
 
   const removeTask = useCallback(
     (id: TaskId) => {
-      const task = tasks.find((item) => item.id === id);
+      const index = tasks.findIndex((item) => item.id === id);
 
-      if (!task) return;
+      if (index === -1) return;
+
+      const task = tasks[index];
 
       setPendingUndo({
+        id: crypto.randomUUID(),
         message: 'Tarea eliminada',
-        entries: [{ task, index: tasks.indexOf(task) }],
+        entries: [{ task, index }],
       });
       dispatch({ type: 'task/remove', id });
       taskListRef.current?.focus();
@@ -96,6 +100,7 @@ function App() {
     if (entries.length === 0) return;
 
     setPendingUndo({
+      id: crypto.randomUUID(),
       message:
         entries.length === 1
           ? '1 tarea eliminada'
@@ -134,11 +139,11 @@ function App() {
           <SortTasks value={sort} onChange={setSort} />
         </div>
 
-        <AddTask onAdd={addTasks} />
+        <AddTask onAdd={addTask} />
 
         <TaskList
           ref={taskListRef}
-          tasks={visibleTask}
+          tasks={visibleTasks}
           onToggle={toggleTask}
           onRemove={removeTask}
           onEdit={editTask}
@@ -149,7 +154,7 @@ function App() {
 
       {pendingUndo && (
         <UndoToast
-          key={pendingUndo.entries[0].task.id}
+          key={pendingUndo.id}
           message={pendingUndo.message}
           onUndo={undo}
           onDismiss={dismissUndo}
