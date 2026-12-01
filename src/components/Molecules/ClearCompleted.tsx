@@ -11,7 +11,7 @@ export const ClearCompleted = ({ completedCount, onClear }: Props) => {
   return (
     <Button
       onClick={onClear}
-      className="w-full justify-center rounded-xl border border-border px-4 py-2 text-sm text-text-muted hover:scale-none hover:text-danger active:scale-none"
+      className="w-full justify-center rounded-xl border border-border bg-field px-4 py-2 text-sm text-text-muted transition-colors hover:border-danger/50 hover:text-danger"
     >
       Limpiar completadas ({completedCount})
     </Button>

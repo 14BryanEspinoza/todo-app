@@ -124,7 +124,7 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
   };
 
   return (
-    <li className="flex w-full items-center gap-4 border-b border-border p-4 text-sm">
+    <li className="flex w-full items-center gap-3 rounded-xl border border-border bg-surface p-3 text-sm md:gap-4 md:px-4">
       <label className="flex cursor-pointer items-center select-none">
         <input
           type="checkbox"
@@ -156,7 +156,7 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
             aria-label={`Editar tarea: ${task.title}`}
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? `task-edit-error-${task.id}` : undefined}
-            className="w-full rounded-md border border-border bg-bg/80 px-2 py-1 text-sm text-text"
+            className="w-full rounded-md border border-border bg-field px-2 py-1 text-sm text-text transition-colors focus:border-border-focus"
           />
 
           <div className="flex flex-wrap items-center gap-2">
@@ -166,7 +166,7 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
                 setDraftPriority(event.target.value as TaskPriority)
               }
               aria-label={`Editar prioridad: ${task.title}`}
-              className="rounded-md border border-border bg-bg/80 px-2 py-1 text-sm text-text"
+              className="rounded-md border border-border bg-field px-2 py-1 text-sm text-text transition-colors focus:border-border-focus"
             >
               {priorityContent.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -180,14 +180,14 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
               value={draftDueDate}
               onChange={(event) => setDraftDueDate(event.target.value)}
               aria-label={`Editar vencimiento: ${task.title}`}
-              className="rounded-md border border-border bg-bg/80 px-2 py-1 text-sm text-text"
+              className="rounded-md border border-border bg-field px-2 py-1 text-sm text-text transition-colors focus:border-border-focus"
             />
 
             {draftDueDate && (
               <Button
                 onClick={() => setDraftDueDate('')}
                 aria-label={`Quitar vencimiento: ${task.title}`}
-                className="px-2 py-1 text-xs text-text-muted hover:scale-none hover:text-danger active:scale-none"
+                className="px-2 py-1 text-xs text-text-muted transition-colors hover:text-danger"
               >
                 Quitar
               </Button>
@@ -209,8 +209,10 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
             type="button"
             onClick={startEditing}
             title="Editar tarea"
-            className={`min-w-0 truncate text-left ${
-              task.completed ? 'text-text-muted line-through' : 'text-text'
+            className={`min-w-0 truncate rounded text-left transition-colors ${
+              task.completed
+                ? 'text-text-muted line-through'
+                : 'text-text hover:text-primary'
             }`}
           >
             {task.title}
@@ -240,6 +242,7 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
         onClick={() => onRemove(task.id)}
         aria-label={`Eliminar tarea: ${task.title}`}
         title="Eliminar tarea"
+        className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-danger/10 hover:text-danger"
       >
         <GrTrash className="size-5" />
       </Button>

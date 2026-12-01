@@ -11,7 +11,7 @@ export const ToggleTheme = () => {
       onClick={toggleTheme}
       aria-label={isDark ? 'cambiar a tema claro' : 'cambiar a tema oscuro'}
       title={isDark ? 'Tema Claro' : 'Tema Oscuro'}
-      className="rounded-xl border border-border bg-bg/50 p-2"
+      className="rounded-xl border border-border bg-field p-2 transition-colors hover:bg-surface-hover"
     >
       {isDark ? <BiSun className="size-5" /> : <BiMoon className="size-5" />}
     </Button>

@@ -41,8 +41,8 @@ export const AddTask = ({ onAdd }: Props) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="relative mb-6">
-      <div className="flex items-center">
+    <form onSubmit={handleSubmit} className="relative">
+      <div className="relative flex items-center">
         <Input
           id="task-add"
           label="Agregar tarea"
@@ -58,7 +58,7 @@ export const AddTask = ({ onAdd }: Props) => {
 
         <Button
           type="submit"
-          className="absolute right-0 rounded-r-xl border border-border bg-primary px-4 py-2 text-sm font-bold text-text-inverse hover:scale-none hover:bg-primary-hover active:scale-none"
+          className="absolute inset-y-0 right-0 rounded-r-xl bg-primary px-4 text-sm font-bold text-text-inverse transition-colors hover:bg-primary-hover"
         >
           Agregar
         </Button>
@@ -70,7 +70,7 @@ export const AddTask = ({ onAdd }: Props) => {
           <select
             value={priority}
             onChange={(e) => setPriority(e.target.value as TaskPriority)}
-            className="rounded-lg border border-border bg-bg/80 px-2 py-1 text-sm text-text"
+            className="rounded-lg border border-border bg-field px-2 py-1 text-sm text-text transition-colors focus:border-border-focus"
           >
             {priorityContent.map((item) => (
               <option key={item.id} value={item.id}>
@@ -86,7 +86,7 @@ export const AddTask = ({ onAdd }: Props) => {
             type="date"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
-            className="rounded-lg border border-border bg-bg/80 px-2 py-1 text-sm text-text"
+            className="rounded-lg border border-border bg-field px-2 py-1 text-sm text-text transition-colors focus:border-border-focus"
           />
         </label>
       </div>
