@@ -5,7 +5,8 @@ export type TaskAction =
   | { type: 'task/toggle'; id: TaskId }
   | { type: 'task/remove'; id: TaskId }
   | { type: 'task/update'; id: TaskId; title: string }
-  | { type: 'task/clear-completed' };
+  | { type: 'task/clear-completed' }
+  | { type: 'task/restore'; task: Task; index: number };
 
 export const tasksReducer = (state: Task[], action: TaskAction): Task[] => {
   switch (action.type) {
@@ -35,6 +36,15 @@ export const tasksReducer = (state: Task[], action: TaskAction): Task[] => {
 
     case 'task/clear-completed':
       return state.filter((task) => !task.completed);
+
+    case 'task/restore': {
+      if (state.some((task) => task.id === action.task.id)) return state;
+
+      const next = [...state];
+      next.splice(Math.min(action.index, next.length), 0, action.task);
+
+      return next;
+    }
 
     default:
       return state;
