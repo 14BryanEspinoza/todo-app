@@ -9,27 +9,25 @@ interface Props {
 }
 
 export const TaskList = ({ tasks, onToggle, onRemove }: Props) => {
-  if (tasks.length === 0) {
-    return (
-      <p className="flex min-h-[57dvh] flex-col items-center justify-center gap-2 py-10 text-xl text-text-muted">
-        <IoMdCheckboxOutline className="size-10" />
-        No hay tareas que mostrar
-      </p>
-    );
-  }
-
   return (
-    <>
-      <ul className="flex h-[57dvh] flex-col gap-2 overflow-auto">
-        {tasks.map((task) => (
-          <TaskItem
-            key={task.id}
-            task={task}
-            onToggle={onToggle}
-            onRemove={onRemove}
-          />
-        ))}
-      </ul>
-    </>
+    <div className="h-[57dvh] overflow-y-auto">
+      {tasks.length === 0 ? (
+        <p className="flex h-full flex-col items-center justify-center gap-2 py-10 text-xl text-text-muted">
+          <IoMdCheckboxOutline className="size-10" />
+          No hay tareas que mostrar
+        </p>
+      ) : (
+        <ul className="flex flex-col gap-2">
+          {tasks.map((task) => (
+            <TaskItem
+              key={task.id}
+              task={task}
+              onToggle={onToggle}
+              onRemove={onRemove}
+            />
+          ))}
+        </ul>
+      )}
+    </div>
   );
 };
