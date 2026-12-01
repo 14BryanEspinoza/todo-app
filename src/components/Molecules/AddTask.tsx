@@ -41,13 +41,16 @@ export const AddTask = ({ onAdd }: Props) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="relative">
+    <form
+      onSubmit={handleSubmit}
+      className="relative rounded-xl border border-border bg-surface p-3 panel-shadow md:p-4"
+    >
       <div className="relative flex items-center">
         <Input
           id="task-add"
           label="Agregar tarea"
           type="text"
-          placeholder="Agregar tarea"
+          placeholder="¿Qué necesitas hacer hoy?"
           autoComplete="off"
           value={title}
           onChange={onChange}
@@ -64,25 +67,37 @@ export const AddTask = ({ onAdd }: Props) => {
         </Button>
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center gap-4">
-        <label className="flex items-center gap-2 text-sm text-text-muted">
+      <div className="mt-2.5 flex flex-wrap items-center gap-3 md:gap-4">
+        <label className="flex items-center gap-2 text-xs text-text-muted md:text-sm">
           Prioridad
           <PrioritySelect value={priority} onChange={setPriority} />
         </label>
 
-        <label className="flex items-center gap-2 text-sm text-text-muted">
-          Vence
-          <input
-            type="date"
-            value={dueDate}
-            onChange={(e) => setDueDate(e.target.value)}
-            className="rounded-lg border border-border bg-field px-2 py-1 text-sm text-text transition-colors focus:border-border-focus"
-          />
-        </label>
+        <div className="flex items-center gap-2">
+          <label className="flex items-center gap-2 text-xs text-text-muted md:text-sm">
+            Vence
+            <input
+              type="date"
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
+              className="rounded-lg border border-border bg-field px-2 py-1 text-xs text-text transition-colors focus:border-border-focus md:text-sm"
+            />
+          </label>
+
+          {dueDate && (
+            <Button
+              onClick={() => setDueDate('')}
+              aria-label="Quitar fecha de vencimiento"
+              className="rounded-md px-2 py-1 text-xs text-text-muted transition-colors hover:text-danger"
+            >
+              Quitar
+            </Button>
+          )}
+        </div>
       </div>
 
       {error && (
-        <p id="task-add-error" className="mt-2 ml-6 text-sm text-danger">
+        <p id="task-add-error" className="mt-2 text-xs text-danger md:text-sm">
           {error}
         </p>
       )}
