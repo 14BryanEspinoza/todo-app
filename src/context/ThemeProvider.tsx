@@ -1,21 +1,7 @@
-import {
-  createContext,
-  useContext,
-  useLayoutEffect,
-  useState,
-  type ReactNode,
-} from 'react';
-
-export type Theme = 'dark' | 'light';
-
-interface ThemeContextValue {
-  theme: Theme;
-  toggleTheme: () => void;
-}
+import { useLayoutEffect, useState, type ReactNode } from 'react';
+import { ThemeContext, type Theme } from './themeContext';
 
 const STORAGE_KEY = 'todo-app/theme:v1';
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 const readTheme = (): Theme => {
   try {
@@ -36,7 +22,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch {
-      // Si la preferencia no es critica: seguimos con el tema de memoria.
+      // La preferencia no es critica: seguimos con el tema en memoria.
     }
   }, [theme]);
 
@@ -49,14 +35,4 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
       {children}
     </ThemeContext.Provider>
   );
-};
-
-export const useTheme = () => {
-  const context = useContext(ThemeContext);
-
-  if (!context) {
-    throw new Error('useTheme debe usarse dentro de ThemeProvider');
-  }
-
-  return context;
 };
