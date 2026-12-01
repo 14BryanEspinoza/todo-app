@@ -34,7 +34,11 @@ export const TaskItem = ({ task, onToggle, onRemove }: Props) => {
         </span>
       </label>
 
-      <Button onClick={() => onRemove(task.id)}>
+      <Button
+        onClick={() => onRemove(task.id)}
+        aria-label={`Eliminar tarea: ${task.title}`}
+        title="Eliminar tarea"
+      >
         <GrTrash className="size-5" />
       </Button>
     </li>
