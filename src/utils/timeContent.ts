@@ -2,24 +2,20 @@ interface Props {
   date: Date;
 }
 
-export const dateShort = ({ date }: Props) => {
-  const formatShort = new Intl.DateTimeFormat('es-ES', {
-    weekday: 'short',
-    year: '2-digit',
-    month: 'numeric',
-    day: 'numeric',
-  }).format(date);
+const shortFormatter = new Intl.DateTimeFormat('es-ES', {
+  weekday: 'short',
+  year: '2-digit',
+  month: 'numeric',
+  day: 'numeric',
+});
 
-  return formatShort;
-};
+const longFormatter = new Intl.DateTimeFormat('es-ES', {
+  weekday: 'long',
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
 
-export const dateLong = ({ date }: Props) => {
-  const formatLong = new Intl.DateTimeFormat('es-ES', {
-    weekday: 'long',
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(date);
+export const dateShort = ({ date }: Props) => shortFormatter.format(date);
 
-  return formatLong;
-};
+export const dateLong = ({ date }: Props) => longFormatter.format(date);
