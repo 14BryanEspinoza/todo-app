@@ -1,4 +1,5 @@
 export * from './AddTask';
+export * from './ClearCompleted';
 export * from './Filters';
 export * from './SearchBar';
 export * from './Statistics';
