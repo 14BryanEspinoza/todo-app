@@ -1,4 +1,5 @@
 export * from './filtersContent';
+export * from './isOverdue';
 export * from './priorityContent';
 export * from './search';
 export * from './sortTasks';

@@ -12,7 +12,7 @@ import {
   type TaskId,
   type TaskPriority,
 } from '@models';
-import { dateDue, priorityContent, priorityLabel } from '@utils';
+import { dateDue, isOverdue, priorityContent, priorityLabel } from '@utils';
 import { GrTrash } from 'react-icons/gr';
 import {
   MdOutlineCheckBox,
@@ -44,11 +44,7 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
   const skipBlurRef = useRef(false);
 
   const dueDate = task.dueDate ? new Date(`${task.dueDate}T00:00:00`) : null;
-  const startOfToday = new Date();
-  startOfToday.setHours(0, 0, 0, 0);
-  const isOverdue = Boolean(
-    dueDate && !task.completed && dueDate < startOfToday,
-  );
+  const overdue = isOverdue(task);
 
   const startEditing = () => {
     setDraftTitle(task.title);
@@ -230,7 +226,7 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
             {dueDate && (
               <span
                 className={`text-xs ${
-                  isOverdue ? 'text-danger' : 'text-text-muted'
+                  overdue ? 'text-danger' : 'text-text-muted'
                 }`}
               >
                 {dateDue({ date: dueDate })}
