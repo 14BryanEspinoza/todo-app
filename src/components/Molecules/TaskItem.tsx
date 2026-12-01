@@ -1,6 +1,18 @@
-import { useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
-import { taskSchema, type Task, type TaskId, type TaskPriority } from '@models';
-import { dateDue, priorityLabel } from '@utils';
+import {
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FocusEvent,
+  type KeyboardEvent,
+} from 'react';
+import {
+  taskSchema,
+  type NewTaskInput,
+  type Task,
+  type TaskId,
+  type TaskPriority,
+} from '@models';
+import { dateDue, priorityContent, priorityLabel } from '@utils';
 import { GrTrash } from 'react-icons/gr';
 import {
   MdOutlineCheckBox,
@@ -12,7 +24,7 @@ interface Props {
   task: Task;
   onToggle: (id: TaskId) => void;
   onRemove: (id: TaskId) => void;
-  onEdit: (id: TaskId, title: string) => void;
+  onEdit: (id: TaskId, input: NewTaskInput) => void;
 }
 
 const priorityStyles: Record<TaskPriority, string> = {
@@ -23,7 +35,11 @@ const priorityStyles: Record<TaskPriority, string> = {
 
 export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
   const [isEditing, setIsEditing] = useState(false);
-  const [draft, setDraft] = useState(task.title);
+  const [draftTitle, setDraftTitle] = useState(task.title);
+  const [draftPriority, setDraftPriority] = useState<TaskPriority>(
+    task.priority,
+  );
+  const [draftDueDate, setDraftDueDate] = useState(task.dueDate ?? '');
   const [error, setError] = useState<string | null>(null);
   const skipBlurRef = useRef(false);
 
@@ -35,7 +51,9 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
   );
 
   const startEditing = () => {
-    setDraft(task.title);
+    setDraftTitle(task.title);
+    setDraftPriority(task.priority);
+    setDraftDueDate(task.dueDate ?? '');
     setError(null);
     skipBlurRef.current = false;
     setIsEditing(true);
@@ -47,7 +65,7 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
   };
 
   const commit = () => {
-    const result = taskSchema.safeParse({ title: draft });
+    const result = taskSchema.safeParse({ title: draftTitle });
 
     if (!result.success) {
       setError(result.error.issues[0]?.message ?? 'Tarea invalida');
@@ -55,24 +73,32 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
       return false;
     }
 
-    onEdit(task.id, result.data.title);
+    onEdit(task.id, {
+      title: result.data.title,
+      priority: draftPriority,
+      dueDate: draftDueDate || undefined,
+    });
     stopEditing();
 
     return true;
   };
 
   const cancel = () => {
-    setDraft(task.title);
+    setDraftTitle(task.title);
+    setDraftPriority(task.priority);
+    setDraftDueDate(task.dueDate ?? '');
     stopEditing();
   };
 
-  const onChange = (event: ChangeEvent<HTMLInputElement>) => {
+  const onTitleChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (error) setError(null);
 
-    setDraft(event.target.value);
+    setDraftTitle(event.target.value);
   };
 
-  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.target instanceof HTMLButtonElement) return;
+
     if (event.key === 'Enter') {
       event.preventDefault();
       skipBlurRef.current = true;
@@ -87,12 +113,16 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
     }
   };
 
-  const onBlur = () => {
+  const onBlur = (event: FocusEvent<HTMLDivElement>) => {
     if (skipBlurRef.current) {
       skipBlurRef.current = false;
 
       return;
     }
+
+    const next = event.relatedTarget as Node | null;
+
+    if (next && event.currentTarget.contains(next)) return;
 
     if (!commit()) cancel();
   };
@@ -118,12 +148,14 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
       </label>
 
       {isEditing ? (
-        <div className="flex-1">
+        <div
+          className="flex flex-1 flex-col gap-2"
+          onBlur={onBlur}
+          onKeyDown={onKeyDown}
+        >
           <input
-            value={draft}
-            onChange={onChange}
-            onKeyDown={onKeyDown}
-            onBlur={onBlur}
+            value={draftTitle}
+            onChange={onTitleChange}
             autoFocus
             aria-label={`Editar tarea: ${task.title}`}
             aria-invalid={error ? true : undefined}
@@ -131,10 +163,45 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
             className="w-full rounded-md border border-border bg-bg/80 px-2 py-1 text-sm text-text"
           />
 
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={draftPriority}
+              onChange={(event) =>
+                setDraftPriority(event.target.value as TaskPriority)
+              }
+              aria-label={`Editar prioridad: ${task.title}`}
+              className="rounded-md border border-border bg-bg/80 px-2 py-1 text-sm text-text"
+            >
+              {priorityContent.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+
+            <input
+              type="date"
+              value={draftDueDate}
+              onChange={(event) => setDraftDueDate(event.target.value)}
+              aria-label={`Editar vencimiento: ${task.title}`}
+              className="rounded-md border border-border bg-bg/80 px-2 py-1 text-sm text-text"
+            />
+
+            {draftDueDate && (
+              <Button
+                onClick={() => setDraftDueDate('')}
+                aria-label={`Quitar vencimiento: ${task.title}`}
+                className="px-2 py-1 text-xs text-text-muted hover:scale-none hover:text-danger active:scale-none"
+              >
+                Quitar
+              </Button>
+            )}
+          </div>
+
           {error && (
             <p
               id={`task-edit-error-${task.id}`}
-              className="mt-1 text-xs text-danger"
+              className="text-xs text-danger"
             >
               {error}
             </p>
