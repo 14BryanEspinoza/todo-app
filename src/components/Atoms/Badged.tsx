@@ -8,13 +8,13 @@ interface Props {
 
 export const Badged = ({ icon, label, value }: Props) => {
   return (
-    <div className="flex justify-between text-sm">
-      <div className="flex items-center gap-2">
+    <div className="flex flex-col items-center gap-1 text-[10px] md:flex-row md:justify-between md:text-sm">
+      <div className="flex min-w-0 items-center gap-1.5">
         {icon}
-        <p className="text-text-muted">{label}</p>
+        <p className="truncate text-text-muted">{label}</p>
       </div>
 
-      <span className="rounded-md bg-bg/40 px-4 py-2 font-bold text-primary">
+      <span className="rounded-md bg-bg/40 px-2 py-0.5 font-bold text-primary md:px-4 md:py-2">
         {value}
       </span>
     </div>

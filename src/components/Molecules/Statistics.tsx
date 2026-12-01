@@ -14,7 +14,7 @@ export const Statistics = ({ tasks }: Props) => {
   const pending = total - completed;
 
   return (
-    <div className="flex flex-col gap-2 p-4">
+    <div className="grid grid-cols-3 gap-2 md:flex md:flex-col md:gap-2">
       <Badged
         icon={<FaTasks className="size-4" />}
         label="Totales"

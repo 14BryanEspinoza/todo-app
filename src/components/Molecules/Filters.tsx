@@ -7,11 +7,9 @@ interface Props {
   onFilterChanged: (filter: TaskFilter) => void;
 }
 
-const styleBase = 'items-center text-sm font-bold';
-
 export const Filters = ({ active, onFilterChanged }: Props) => {
   return (
-    <div className="flex flex-col gap-6 p-4">
+    <div className="grid grid-cols-2 gap-1 md:flex md:flex-col md:gap-1">
       {filtersContent.map((item) => {
         const isActive = active === item.id;
 
@@ -20,9 +18,9 @@ export const Filters = ({ active, onFilterChanged }: Props) => {
             key={item.id}
             aria-pressed={isActive}
             onClick={() => onFilterChanged(item.id)}
-            className={`${styleBase} ${isActive ? 'rounded-xl bg-bg/40 px-4 py-2 text-text' : 'text-text-muted'}`}
+            className={`items-center justify-center gap-2 rounded-lg px-2 py-1.5 text-xs font-bold md:justify-start md:px-3 md:py-2 md:text-sm ${isActive ? 'bg-bg/40 text-text' : 'text-text-muted hover:text-text'}`}
           >
-            <item.icon className="size-4" />
+            <item.icon className="hidden size-4 md:block" />
             {item.label}
           </Button>
         );

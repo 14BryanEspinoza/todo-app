@@ -7,7 +7,6 @@ import {
   SearchBar,
   Statistics,
   Title,
-  ToggleTheme,
 } from '@components/Molecules';
 import { Time } from '@components/Atoms';
 
@@ -36,7 +35,7 @@ export const Aside = ({
   return (
     <aside
       id="app-aside"
-      className={`m-4 flex flex-col gap-4 overflow-hidden rounded-xl border border-border bg-surface panel-shadow transition-[width] duration-300 md:h-[calc(100dvh-2rem)] ${isCollapsed ? 'p-2 md:w-16' : 'p-4 md:w-[20dvw]'} ${className}`}
+      className={`flex flex-col gap-3 overflow-y-auto rounded-xl border border-border bg-surface p-3 panel-shadow transition-[width] duration-300 md:h-full md:gap-4 md:p-4 ${isCollapsed ? 'md:w-16' : 'md:w-60 lg:w-72'} ${className}`}
     >
       <Title
         isCollapsed={isCollapsed}
@@ -47,14 +46,18 @@ export const Aside = ({
         <>
           <SearchBar value={search} onChange={onSearchChange} />
 
-          <div className="my-4">
-            <h2 className="text-base font-bold text-text/80">Filtros</h2>
+          <div>
+            <h2 className="hidden text-base font-bold text-text/80 md:block">
+              Filtros
+            </h2>
 
             <Filters active={filter} onFilterChanged={onFilterChanged} />
           </div>
 
           <div>
-            <h2 className="text-base font-bold text-text/80">Estadísticas</h2>
+            <h2 className="hidden text-base font-bold text-text/80 md:block">
+              Estadísticas
+            </h2>
 
             <Statistics tasks={tasks} />
           </div>
@@ -67,10 +70,8 @@ export const Aside = ({
       )}
 
       <div
-        className={`my-2 mt-auto flex items-center ${isCollapsed ? 'justify-center' : 'justify-between border-t-2 border-border px-4 pt-4'}`}
+        className={`mt-auto hidden items-center md:flex ${isCollapsed ? 'justify-center' : 'justify-between border-t-2 border-border pt-4'}`}
       >
-        <ToggleTheme />
-
         <Time
           date={dateShort({ date: new Date() })}
           className={`text-sm ${isCollapsed ? 'hidden' : 'block'}`}

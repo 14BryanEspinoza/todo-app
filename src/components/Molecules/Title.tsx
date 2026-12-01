@@ -12,7 +12,7 @@ interface Props {
 export const Title = ({ isCollapsed, onToggle }: Props) => {
   return (
     <div
-      className={`mt-4 flex w-full items-center ${isCollapsed ? 'justify-center' : 'justify-between border-b-2 border-border px-4 pb-4'}`}
+      className={`flex w-full items-center ${isCollapsed ? 'justify-center' : 'justify-between border-b-2 border-border pb-3 md:pb-4'}`}
     >
       {!isCollapsed && (
         <h1 className="m-2 text-xl font-bold tracking-widest text-text">
@@ -28,7 +28,7 @@ export const Title = ({ isCollapsed, onToggle }: Props) => {
           isCollapsed ? 'Expandir panel lateral' : 'Contraer panel lateral'
         }
         title={isCollapsed ? 'Expandir' : 'Contraer'}
-        className="rounded-xl border border-border bg-bg/50 p-2"
+        className="flex rounded-xl border border-border bg-bg/50 p-2"
       >
         {isCollapsed ? (
           <TbLayoutSidebarLeftExpand className="size-6" />
