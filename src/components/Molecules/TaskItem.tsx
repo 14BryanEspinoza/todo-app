@@ -18,6 +18,7 @@ import { GrTrash } from 'react-icons/gr';
 import {
   MdOutlineCheckBox,
   MdOutlineCheckBoxOutlineBlank,
+  MdOutlineEdit,
 } from 'react-icons/md';
 import { Button } from '@components/Atoms';
 import { PrioritySelect } from '@components/Molecules/PrioritySelect';
@@ -33,6 +34,12 @@ const priorityStyles: Record<TaskPriority, string> = {
   low: 'bg-success/15 text-success',
   medium: 'bg-warning/15 text-warning',
   high: 'bg-danger/15 text-danger',
+};
+
+const priorityBorderStyles: Record<TaskPriority, string> = {
+  low: 'border-l-success',
+  medium: 'border-l-warning',
+  high: 'border-l-danger',
 };
 
 export const TaskItem = memo(function TaskItem({
@@ -131,7 +138,9 @@ export const TaskItem = memo(function TaskItem({
   };
 
   return (
-    <li className="flex w-full items-center gap-3 rounded-xl border border-border bg-surface p-3 text-sm md:gap-4 md:px-4">
+    <li
+      className={`flex w-full animate-task-enter items-center gap-3 rounded-xl border border-l-4 border-border bg-surface p-3 text-sm transition-colors hover:bg-surface-hover/40 md:gap-4 md:px-4 ${priorityBorderStyles[task.priority]} ${task.completed ? 'opacity-75' : ''}`}
+    >
       <label className="flex cursor-pointer items-center select-none">
         <input
           type="checkbox"
@@ -207,7 +216,7 @@ export const TaskItem = memo(function TaskItem({
             type="button"
             onClick={startEditing}
             title="Editar tarea"
-            className={`min-w-0 truncate rounded text-left transition-colors ${
+            className={`min-w-0 rounded text-left wrap-break-word transition-colors ${
               task.completed
                 ? 'text-text-muted line-through'
                 : 'text-text hover:text-primary'
@@ -237,14 +246,27 @@ export const TaskItem = memo(function TaskItem({
         </div>
       )}
 
-      <Button
-        onClick={() => onRemove(task.id)}
-        aria-label={`Eliminar tarea: ${task.title}`}
-        title="Eliminar tarea"
-        className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-danger/10 hover:text-danger"
-      >
-        <GrTrash className="size-5" />
-      </Button>
+      <div className="flex items-center gap-1">
+        {!isEditing && (
+          <Button
+            onClick={startEditing}
+            aria-label={`Editar tarea: ${task.title}`}
+            title="Editar tarea"
+            className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-primary/10 hover:text-primary"
+          >
+            <MdOutlineEdit className="size-5" />
+          </Button>
+        )}
+
+        <Button
+          onClick={() => onRemove(task.id)}
+          aria-label={`Eliminar tarea: ${task.title}`}
+          title="Eliminar tarea"
+          className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-danger/10 hover:text-danger"
+        >
+          <GrTrash className="size-5" />
+        </Button>
+      </div>
     </li>
   );
 });
