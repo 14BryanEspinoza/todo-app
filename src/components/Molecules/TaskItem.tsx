@@ -1,5 +1,6 @@
 import { useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
-import { taskSchema, type Task, type TaskId } from '@models';
+import { taskSchema, type Task, type TaskId, type TaskPriority } from '@models';
+import { dateDue, priorityLabel } from '@utils';
 import { GrTrash } from 'react-icons/gr';
 import {
   MdOutlineCheckBox,
@@ -14,11 +15,24 @@ interface Props {
   onEdit: (id: TaskId, title: string) => void;
 }
 
+const priorityStyles: Record<TaskPriority, string> = {
+  low: 'bg-success/15 text-success',
+  medium: 'bg-warning/15 text-warning',
+  high: 'bg-danger/15 text-danger',
+};
+
 export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState(task.title);
   const [error, setError] = useState<string | null>(null);
   const skipBlurRef = useRef(false);
+
+  const dueDate = task.dueDate ? new Date(`${task.dueDate}T00:00:00`) : null;
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+  const isOverdue = Boolean(
+    dueDate && !task.completed && dueDate < startOfToday,
+  );
 
   const startEditing = () => {
     setDraft(task.title);
@@ -127,16 +141,36 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
           )}
         </div>
       ) : (
-        <button
-          type="button"
-          onClick={startEditing}
-          title="Editar tarea"
-          className={`min-w-0 flex-1 truncate text-left ${
-            task.completed ? 'text-text-muted line-through' : 'text-text'
-          }`}
-        >
-          {task.title}
-        </button>
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <button
+            type="button"
+            onClick={startEditing}
+            title="Editar tarea"
+            className={`min-w-0 truncate text-left ${
+              task.completed ? 'text-text-muted line-through' : 'text-text'
+            }`}
+          >
+            {task.title}
+          </button>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${priorityStyles[task.priority]}`}
+            >
+              {priorityLabel(task.priority)}
+            </span>
+
+            {dueDate && (
+              <span
+                className={`text-xs ${
+                  isOverdue ? 'text-danger' : 'text-text-muted'
+                }`}
+              >
+                {dateDue({ date: dueDate })}
+              </span>
+            )}
+          </div>
+        </div>
       )}
 
       <Button
