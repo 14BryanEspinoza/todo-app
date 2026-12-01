@@ -7,7 +7,9 @@ interface Props {
 
 export const Footer = ({ className }: Props) => {
   return (
-    <footer className={`flex items-center justify-between gap-4 ${className}`}>
+    <footer
+      className={`flex items-center justify-between gap-4 border-t border-border/60 px-1 pt-3 ${className}`}
+    >
       <p className="hidden font-serif text-sm tracking-widest text-text italic md:block">
         "Programa no para resolver problemas, sino para crear soluciones."
       </p>

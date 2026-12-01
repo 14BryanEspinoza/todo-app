@@ -9,7 +9,7 @@ interface Props {
 
 export const Filters = ({ active, onFilterChanged }: Props) => {
   return (
-    <div className="grid grid-cols-2 gap-1 md:flex md:flex-col md:gap-1">
+    <div className="grid grid-cols-2 gap-1.5 md:flex md:flex-col md:gap-1.5">
       {filtersContent.map((item) => {
         const isActive = active === item.id;
 
@@ -18,7 +18,7 @@ export const Filters = ({ active, onFilterChanged }: Props) => {
             key={item.id}
             aria-pressed={isActive}
             onClick={() => onFilterChanged(item.id)}
-            className={`items-center justify-center gap-2 rounded-lg px-2 py-1.5 text-xs font-bold md:justify-start md:px-3 md:py-2 md:text-sm ${isActive ? 'bg-primary/15 text-primary' : 'text-text-muted hover:bg-field hover:text-text'}`}
+            className={`items-center justify-center gap-2.5 rounded-lg px-3 py-2 text-xs font-bold md:justify-start md:text-sm ${isActive ? 'bg-primary/15 text-primary' : 'text-text-muted hover:bg-field hover:text-text'}`}
           >
             <item.icon className="hidden size-4 md:block" />
             {item.label}

@@ -168,7 +168,7 @@ function App() {
   );
 
   return (
-    <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] gap-3 overflow-hidden p-3 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)_auto] md:gap-4 md:p-4 md:[grid-template-areas:'aside_main'_'aside_footer']">
+    <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] gap-4 overflow-hidden p-4 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)_auto] md:gap-6 md:p-6 md:[grid-template-areas:'aside_main'_'aside_footer']">
       <Aside
         tasks={tasks}
         filter={filter}
@@ -180,12 +180,8 @@ function App() {
         className="md:[grid-area:aside]"
       />
 
-      <main className="flex min-h-0 min-w-0 flex-col gap-3 md:[grid-area:main] lg:mx-auto lg:w-full lg:max-w-4xl">
-        <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-3">
-          <Header />
-
-          <SortTasks value={sort} onChange={setSort} />
-        </div>
+      <main className="flex min-h-0 min-w-0 flex-col gap-4 md:gap-5 md:[grid-area:main] lg:mx-auto lg:w-full lg:max-w-4xl">
+        <Header actions={<SortTasks value={sort} onChange={setSort} />} />
 
         <AddTask onAdd={addTask} />
 

@@ -38,7 +38,7 @@ export const Aside = ({
   return (
     <aside
       id="app-aside"
-      className={`flex max-h-[45dvh] scroll-thin flex-col gap-3 overflow-y-auto rounded-xl border border-border bg-surface p-3 panel-shadow transition-[width] duration-300 md:h-full md:max-h-none md:gap-4 md:p-4 ${isCollapsed ? 'md:w-16' : 'md:w-60 lg:w-72'} ${className}`}
+      className={`flex max-h-[48dvh] scroll-thin flex-col gap-4 overflow-y-auto rounded-xl border border-border bg-surface p-4 panel-shadow transition-[width] duration-300 md:h-full md:max-h-none md:gap-5 md:p-5 ${isCollapsed ? 'md:w-18' : 'md:w-64 lg:w-80'} ${className}`}
     >
       <Title
         isCollapsed={isCollapsed}
@@ -46,40 +46,42 @@ export const Aside = ({
       />
 
       {!isCollapsed && (
-        <>
+        <div className="flex flex-col gap-5">
           <SearchBar value={search} onChange={onSearchChange} />
 
-          <div className="flex flex-col gap-1.5">
+          <section className="flex flex-col gap-2 border-t border-border/60 pt-4">
             <h2 className="hidden text-xs font-bold tracking-wider text-text-muted uppercase md:block">
               Filtros
             </h2>
 
             <Filters active={filter} onFilterChanged={onFilterChanged} />
-          </div>
+          </section>
 
-          <div className="flex flex-col gap-1.5">
+          <section className="flex flex-col gap-2.5 border-t border-border/60 pt-4">
             <h2 className="hidden text-xs font-bold tracking-wider text-text-muted uppercase md:block">
               Estadísticas
             </h2>
 
             <Statistics tasks={tasks} />
-          </div>
+          </section>
 
-          <ClearCompleted
-            completedCount={completedCount}
-            onClear={onClearCompleted}
-          />
+          <section className="flex flex-col gap-2.5 border-t border-border/60 pt-4">
+            <ClearCompleted
+              completedCount={completedCount}
+              onClear={onClearCompleted}
+            />
 
-          <BackupActions tasks={tasks} onImport={onImportTasks} />
-        </>
+            <BackupActions tasks={tasks} onImport={onImportTasks} />
+          </section>
+        </div>
       )}
 
       <div
-        className={`mt-auto hidden items-center md:flex ${isCollapsed ? 'justify-center' : 'justify-between border-t-2 border-border pt-4'}`}
+        className={`mt-auto hidden items-center md:flex ${isCollapsed ? 'justify-center' : 'justify-between border-t border-border/60 pt-4'}`}
       >
         <Time
           date={dateShort({ date: new Date() })}
-          className={`text-sm ${isCollapsed ? 'hidden' : 'block'}`}
+          className={`text-xs text-text-muted ${isCollapsed ? 'hidden' : 'block'}`}
         />
       </div>
     </aside>
