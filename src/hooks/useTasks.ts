@@ -1,14 +1,19 @@
-import { useEffect, useReducer, useRef } from 'react';
-import { loadTasks, saveTasks } from '@utils';
+import { useEffect, useReducer, useRef, useState } from 'react';
+import { commitMigration, loadTasks, saveTasks } from '@utils';
 import { tasksReducer } from '@reducers/tasksReducer';
 
 export const useTasks = () => {
-  const [tasks, dispatch] = useReducer(
-    tasksReducer,
-    undefined,
-    () => loadTasks().tasks,
-  );
+  const [initial] = useState(loadTasks);
+  const [tasks, dispatch] = useReducer(tasksReducer, initial.tasks);
   const lastSavedTasks = useRef(tasks);
+  const migrationCommitted = useRef(false);
+
+  useEffect(() => {
+    if (migrationCommitted.current || !initial.pendingMigration) return;
+
+    migrationCommitted.current = true;
+    commitMigration(initial.pendingMigration);
+  }, [initial.pendingMigration]);
 
   useEffect(() => {
     if (lastSavedTasks.current === tasks) return;
