@@ -16,18 +16,18 @@ export const AddTask = ({ onAdd }: Props) => {
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const result = taskSchema.safeParse({ title });
+    const result = taskSchema.safeParse({
+      title,
+      priority,
+      dueDate: dueDate || undefined,
+    });
 
     if (!result.success) {
       setError(result.error.issues[0]?.message ?? 'Tarea Invalida');
       return;
     }
 
-    onAdd({
-      title: result.data.title,
-      priority,
-      dueDate: dueDate || undefined,
-    });
+    onAdd(result.data);
     setTitle('');
     setPriority('medium');
     setDueDate('');

@@ -68,7 +68,11 @@ export const TaskItem = memo(function TaskItem({
   };
 
   const commit = () => {
-    const result = taskSchema.safeParse({ title: draftTitle });
+    const result = taskSchema.safeParse({
+      title: draftTitle,
+      priority: draftPriority,
+      dueDate: draftDueDate || undefined,
+    });
 
     if (!result.success) {
       setError(result.error.issues[0]?.message ?? 'Tarea invalida');
@@ -76,11 +80,7 @@ export const TaskItem = memo(function TaskItem({
       return false;
     }
 
-    onEdit(task.id, {
-      title: result.data.title,
-      priority: draftPriority,
-      dueDate: draftDueDate || undefined,
-    });
+    onEdit(task.id, result.data);
     stopEditing();
 
     return true;

@@ -1,15 +1,17 @@
 import { z } from 'zod';
-import type { Task } from './task';
+import type { NewTaskInput, Task } from './task';
+
+export const taskPrioritySchema = z.enum(['low', 'medium', 'high']);
 
 export const taskSchema = z.object({
   title: z
     .string()
     .trim()
-    .min(5, 'La tarea tiene que tener mas de 4 caracteres')
+    .min(3, 'La tarea tiene que tener al menos 3 caracteres')
     .max(50, 'La tarea no puede superar los 50 caracteres'),
-});
-
-export const taskPrioritySchema = z.enum(['low', 'medium', 'high']);
+  priority: taskPrioritySchema,
+  dueDate: z.iso.date().optional(),
+}) satisfies z.ZodType<NewTaskInput>;
 
 export const storedTaskSchemaV1 = z.object({
   id: z.string().min(1),
