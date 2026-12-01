@@ -7,6 +7,7 @@ const task = (overrides: Partial<Task> = {}): Task => ({
   title: 'Comprar pan',
   completed: false,
   createdAt: '2026-01-01T00:00:00.000Z',
+  priority: 'medium',
   ...overrides,
 });
 
@@ -14,7 +15,7 @@ describe('tasksReducer', () => {
   it('adds a task at the front', () => {
     const next = tasksReducer([task()], {
       type: 'task/add',
-      title: 'Nueva tarea',
+      input: { title: 'Nueva tarea', priority: 'medium' },
     });
 
     expect(next).toHaveLength(2);

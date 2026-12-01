@@ -1,7 +1,7 @@
-import type { Task, TaskId } from '@models';
+import type { NewTaskInput, Task, TaskId } from '@models';
 
 export type TaskAction =
-  | { type: 'task/add'; title: string }
+  | { type: 'task/add'; input: NewTaskInput }
   | { type: 'task/toggle'; id: TaskId }
   | { type: 'task/remove'; id: TaskId }
   | { type: 'task/update'; id: TaskId; title: string }
@@ -14,7 +14,7 @@ export const tasksReducer = (state: Task[], action: TaskAction): Task[] => {
       return [
         {
           id: crypto.randomUUID(),
-          title: action.title,
+          ...action.input,
           completed: false,
           createdAt: new Date().toISOString(),
         },
