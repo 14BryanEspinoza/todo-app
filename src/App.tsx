@@ -6,7 +6,7 @@ import {
   type TaskId,
   type TaskSort,
 } from '@models';
-import { normalizeText, sortTasks } from '@utils';
+import { isOverdue, normalizeText, sortTasks } from '@utils';
 import { useTasks } from '@hooks/useTasks';
 import {
   AddTask,
@@ -45,6 +45,7 @@ function App() {
       .filter((task) => {
         if (filter === 'active') return !task.completed;
         if (filter === 'completed') return task.completed;
+        if (filter === 'overdue') return isOverdue(task);
         return true;
       })
       .filter((task) => normalizeText(task.title).includes(normalizedSearch)),

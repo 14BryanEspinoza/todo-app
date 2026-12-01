@@ -1,6 +1,6 @@
 import type { TaskFilter } from '@models';
 import type { IconType } from 'react-icons/lib';
-import { BiTask, BiTaskX } from 'react-icons/bi';
+import { BiErrorCircle, BiTask, BiTaskX } from 'react-icons/bi';
 import { SiTask } from 'react-icons/si';
 
 interface FilterItem {
@@ -24,5 +24,10 @@ export const filtersContent: FilterItem[] = [
     id: 'completed',
     label: 'Completadas',
     icon: BiTask,
+  },
+  {
+    id: 'overdue',
+    label: 'Vencidas',
+    icon: BiErrorCircle,
   },
 ];

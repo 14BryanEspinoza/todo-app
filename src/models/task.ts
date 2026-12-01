@@ -17,6 +17,6 @@ export interface NewTaskInput {
   dueDate?: string;
 }
 
-export type TaskFilter = 'all' | 'active' | 'completed';
+export type TaskFilter = 'all' | 'active' | 'completed' | 'overdue';
 
 export type TaskSort = 'recent' | 'priority' | 'dueDate';
