@@ -7,12 +7,12 @@ interface Props {
 
 export const Footer = ({ className }: Props) => {
   return (
-    <footer className={`mb-4 flex flex-col gap-6 text-center ${className}`}>
-      <p className="font-serif text-sm tracking-widest text-text italic">
+    <footer className={`flex items-center justify-between gap-4 ${className}`}>
+      <p className="hidden font-serif text-sm tracking-widest text-text italic md:block">
         "Programa no para resolver problemas, sino para crear soluciones."
       </p>
 
-      <div className="flex justify-center gap-8">
+      <div className="flex gap-4 md:gap-6">
         {socialNetworks.map((link) => (
           <Link
             key={link.label}
@@ -25,7 +25,9 @@ export const Footer = ({ className }: Props) => {
         ))}
       </div>
 
-      <small className="text-text-muted">&copy; 2026 - 14BryanEspinoza</small>
+      <small className="text-xs text-text-muted">
+        &copy; 2026 - 14BryanEspinoza
+      </small>
     </footer>
   );
 };

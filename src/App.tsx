@@ -97,7 +97,7 @@ function App() {
   };
 
   return (
-    <div className="grid min-h-screen grid-cols-1 grid-rows-[auto_1fr_auto] md:grid-cols-[auto_1fr] md:grid-rows-[1fr_auto] md:[grid-template-areas:'aside_main'_'aside_footer']">
+    <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] gap-3 overflow-hidden p-3 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)_auto] md:gap-4 md:p-4 md:[grid-template-areas:'aside_main'_'aside_footer']">
       <Aside
         tasks={tasks}
         filter={filter}
@@ -108,7 +108,7 @@ function App() {
         className="md:[grid-area:aside]"
       />
 
-      <main className="m-4 min-w-0 md:[grid-area:main]">
+      <main className="flex min-h-0 min-w-0 flex-col gap-3 md:[grid-area:main] lg:mx-auto lg:w-full lg:max-w-4xl">
         <Header />
 
         <AddTask onAdd={addTasks} />
@@ -123,7 +123,7 @@ function App() {
         />
       </main>
 
-      <Footer className="m-4 md:[grid-area:footer]" />
+      <Footer className="md:[grid-area:footer]" />
 
       {pendingUndo && <UndoToast message={pendingUndo.message} onUndo={undo} />}
     </div>
