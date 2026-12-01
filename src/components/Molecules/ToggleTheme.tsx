@@ -1,5 +1,5 @@
 import { BiMoon, BiSun } from 'react-icons/bi';
-import { useTheme } from '@/context/useTheme';
+import { useTheme } from '@context/useTheme';
 import { Button } from '@components/Atoms';
 
 export const ToggleTheme = () => {

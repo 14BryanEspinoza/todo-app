@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef } from 'react';
 import { loadTasks, saveTasks } from '@utils';
-import { tasksReducer } from '@/reducers/tasksReducer';
+import { tasksReducer } from '@reducers/tasksReducer';
 
 /**
  * Owns the task list and keeps it in sync with localStorage.
