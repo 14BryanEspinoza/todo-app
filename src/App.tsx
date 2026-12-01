@@ -18,23 +18,25 @@ import {
   UndoToast,
 } from '@components';
 
+interface PendingUndo {
+  message: string;
+  entries: { task: Task; index: number }[];
+}
+
 function App() {
   const { tasks, dispatch } = useTasks();
   const [filter, setFilter] = useState<TaskFilter>('all');
   const [sort, setSort] = useState<TaskSort>('recent');
   const [search, setSearch] = useState('');
-  const [lastRemoved, setLastRemoved] = useState<{
-    task: Task;
-    index: number;
-  } | null>(null);
+  const [pendingUndo, setPendingUndo] = useState<PendingUndo | null>(null);
 
   useEffect(() => {
-    if (!lastRemoved) return;
+    if (!pendingUndo) return;
 
-    const timer = setTimeout(() => setLastRemoved(null), 5000);
+    const timer = setTimeout(() => setPendingUndo(null), 5000);
 
     return () => clearTimeout(timer);
-  }, [lastRemoved]);
+  }, [pendingUndo]);
 
   const normalizedSearch = normalizeText(search.trim());
 
@@ -59,24 +61,38 @@ function App() {
 
     if (!task) return;
 
-    setLastRemoved({ task, index: tasks.indexOf(task) });
+    setPendingUndo({
+      message: 'Tarea eliminada',
+      entries: [{ task, index: tasks.indexOf(task) }],
+    });
     dispatch({ type: 'task/remove', id });
   };
 
   const editTask = (id: TaskId, input: NewTaskInput) =>
     dispatch({ type: 'task/update', id, input });
 
-  const clearCompleted = () => dispatch({ type: 'task/clear-completed' });
+  const clearCompleted = () => {
+    const entries = tasks
+      .map((task, index) => ({ task, index }))
+      .filter(({ task }) => task.completed);
 
-  const undoRemove = () => {
-    if (!lastRemoved) return;
+    if (entries.length === 0) return;
 
-    dispatch({
-      type: 'task/restore',
-      task: lastRemoved.task,
-      index: lastRemoved.index,
+    setPendingUndo({
+      message:
+        entries.length === 1
+          ? '1 tarea eliminada'
+          : `${entries.length} tareas eliminadas`,
+      entries,
     });
-    setLastRemoved(null);
+    dispatch({ type: 'task/clear-completed' });
+  };
+
+  const undo = () => {
+    if (!pendingUndo) return;
+
+    dispatch({ type: 'task/restore', entries: pendingUndo.entries });
+    setPendingUndo(null);
   };
 
   return (
@@ -108,9 +124,7 @@ function App() {
 
       <Footer className="m-4 md:[grid-area:footer]" />
 
-      {lastRemoved && (
-        <UndoToast message="Tarea eliminada" onUndo={undoRemove} />
-      )}
+      {pendingUndo && <UndoToast message={pendingUndo.message} onUndo={undo} />}
     </div>
   );
 }
