@@ -90,6 +90,9 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
           type="checkbox"
           checked={task.completed}
           onChange={() => onToggle(task.id)}
+          aria-label={
+            task.completed ? 'Marcar como pendiente' : 'Marcar como completada'
+          }
           className="sr-only"
         />
 
