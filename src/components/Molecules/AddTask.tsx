@@ -43,9 +43,9 @@ export const AddTask = ({ onAdd }: Props) => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative rounded-xl border border-border bg-surface p-3 panel-shadow md:p-4"
+      className="relative rounded-xl border border-border bg-surface p-4 panel-shadow md:p-5"
     >
-      <div className="relative flex items-center">
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
         <Input
           id="task-add"
           label="Agregar tarea"
@@ -56,18 +56,18 @@ export const AddTask = ({ onAdd }: Props) => {
           onChange={onChange}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? 'task-add-error' : undefined}
-          className="pr-28"
+          className="py-2.5"
         />
 
         <Button
           type="submit"
-          className="absolute inset-y-0 right-0 rounded-r-xl bg-primary px-4 text-sm font-bold text-text-inverse transition-colors hover:bg-primary-hover"
+          className="shrink-0 justify-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-text-inverse transition-colors hover:bg-primary-hover"
         >
           Agregar
         </Button>
       </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center gap-3 md:gap-4">
+      <div className="mt-3.5 flex flex-wrap items-center gap-4 border-t border-border/60 pt-3">
         <label className="flex items-center gap-2 text-xs text-text-muted md:text-sm">
           Prioridad
           <PrioritySelect value={priority} onChange={setPriority} />
@@ -80,7 +80,7 @@ export const AddTask = ({ onAdd }: Props) => {
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="rounded-lg border border-border bg-field px-2 py-1 text-xs text-text transition-colors focus:border-border-focus md:text-sm"
+              className="rounded-lg border border-border bg-field px-2.5 py-1 text-xs text-text transition-colors focus:border-border-focus md:text-sm"
             />
           </label>
 
@@ -97,7 +97,10 @@ export const AddTask = ({ onAdd }: Props) => {
       </div>
 
       {error && (
-        <p id="task-add-error" className="mt-2 text-xs text-danger md:text-sm">
+        <p
+          id="task-add-error"
+          className="mt-2.5 text-xs text-danger md:text-sm"
+        >
           {error}
         </p>
       )}

@@ -139,7 +139,7 @@ export const TaskItem = memo(function TaskItem({
 
   return (
     <li
-      className={`flex w-full animate-task-enter items-center gap-3 rounded-xl border border-l-4 border-border bg-surface p-3 text-sm transition-colors hover:bg-surface-hover/40 md:gap-4 md:px-4 ${priorityBorderStyles[task.priority]} ${task.completed ? 'opacity-75' : ''}`}
+      className={`flex w-full animate-task-enter items-center gap-3.5 rounded-xl border border-l-4 border-border bg-surface p-3.5 text-sm transition-colors hover:bg-surface-hover/40 md:gap-4 md:px-5 md:py-4 ${priorityBorderStyles[task.priority]} ${task.completed ? 'opacity-75' : ''}`}
     >
       <label className="flex cursor-pointer items-center select-none">
         <input
@@ -211,7 +211,7 @@ export const TaskItem = memo(function TaskItem({
           )}
         </div>
       ) : (
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
           <button
             type="button"
             onClick={startEditing}
@@ -246,13 +246,13 @@ export const TaskItem = memo(function TaskItem({
         </div>
       )}
 
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1.5">
         {!isEditing && (
           <Button
             onClick={startEditing}
             aria-label={`Editar tarea: ${task.title}`}
             title="Editar tarea"
-            className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-primary/10 hover:text-primary"
+            className="rounded-lg p-2 text-text-muted transition-colors hover:bg-primary/10 hover:text-primary"
           >
             <MdOutlineEdit className="size-5" />
           </Button>
@@ -262,7 +262,7 @@ export const TaskItem = memo(function TaskItem({
           onClick={() => onRemove(task.id)}
           aria-label={`Eliminar tarea: ${task.title}`}
           title="Eliminar tarea"
-          className="rounded-lg p-1.5 text-text-muted transition-colors hover:bg-danger/10 hover:text-danger"
+          className="rounded-lg p-2 text-text-muted transition-colors hover:bg-danger/10 hover:text-danger"
         >
           <GrTrash className="size-5" />
         </Button>

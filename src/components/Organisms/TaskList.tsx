@@ -30,7 +30,7 @@ export const TaskList = ({
     <div
       ref={ref}
       tabIndex={-1}
-      className="min-h-0 flex-1 scroll-thin overflow-y-auto pr-1"
+      className="min-h-0 flex-1 scroll-thin overflow-y-auto pr-1.5 pb-2"
     >
       {tasks.length === 0 ? (
         <div className="flex h-full flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-surface/40 px-4 py-10 text-center">
@@ -73,7 +73,7 @@ export const TaskList = ({
           )}
         </div>
       ) : (
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col gap-3">
           {tasks.map((task) => (
             <TaskItem
               key={task.id}
