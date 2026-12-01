@@ -6,7 +6,8 @@ export type TaskAction =
   | { type: 'task/remove'; id: TaskId }
   | { type: 'task/update'; id: TaskId; input: NewTaskInput }
   | { type: 'task/clear-completed' }
-  | { type: 'task/restore'; entries: { task: Task; index: number }[] };
+  | { type: 'task/restore'; entries: { task: Task; index: number }[] }
+  | { type: 'task/replace'; tasks: Task[] };
 
 export const tasksReducer = (state: Task[], action: TaskAction): Task[] => {
   switch (action.type) {
@@ -53,6 +54,9 @@ export const tasksReducer = (state: Task[], action: TaskAction): Task[] => {
 
       return added ? next : state;
     }
+
+    case 'task/replace':
+      return action.tasks;
 
     default: {
       const exhaustive: never = action;

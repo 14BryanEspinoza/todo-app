@@ -1,7 +1,18 @@
 import { storedTasksSchema, storedTasksSchemaV1, type Task } from '@models';
 
-const STORAGE_KEY = 'todo-app/tasks:v2';
+export const STORAGE_KEY = 'todo-app/tasks:v2';
 const LEGACY_STORAGE_KEY = 'todo-app/tasks:v1';
+
+export const parseStoredTasks = (raw: string): Task[] | null => {
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    const result = storedTasksSchema.safeParse(parsed);
+
+    return result.success ? result.data : null;
+  } catch {
+    return null;
+  }
+};
 
 export interface LoadedTasks {
   tasks: Task[];
@@ -29,11 +40,8 @@ export const loadTasks = (): LoadedTasks => {
     const raw = localStorage.getItem(STORAGE_KEY);
 
     if (raw) {
-      const parsed: unknown = JSON.parse(raw);
-      const result = storedTasksSchema.safeParse(parsed);
-
       return {
-        tasks: result.success ? result.data : [],
+        tasks: parseStoredTasks(raw) ?? [],
         pendingMigration: null,
       };
     }
