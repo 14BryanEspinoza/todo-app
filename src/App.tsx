@@ -30,6 +30,8 @@ function App() {
   const editTask = (id: TaskId, title: string) =>
     dispatch({ type: 'task/update', id, title });
 
+  const clearCompleted = () => dispatch({ type: 'task/clear-completed' });
+
   return (
     <div
       className={`grid min-h-screen grid-cols-[auto_1fr] grid-rows-[1fr_auto] ${template}`}
@@ -40,6 +42,7 @@ function App() {
         onFilterChanged={setFilter}
         search={search}
         onSearchChange={setSearch}
+        onClearCompleted={clearCompleted}
         className="[grid-area:aside]"
       />
 

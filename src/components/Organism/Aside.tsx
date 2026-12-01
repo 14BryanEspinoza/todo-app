@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Task, TaskFilter } from '@models';
 import { dateShort } from '@utils';
 import {
+  ClearCompleted,
   Filters,
   SearchBar,
   Statistics,
@@ -16,6 +17,7 @@ interface Props {
   search: string;
   onFilterChanged: (filter: TaskFilter) => void;
   onSearchChange: (value: string) => void;
+  onClearCompleted: () => void;
   className?: string;
 }
 
@@ -25,9 +27,11 @@ export const Aside = ({
   search,
   onFilterChanged,
   onSearchChange,
+  onClearCompleted,
   className,
 }: Props) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const completedCount = tasks.filter((task) => task.completed).length;
 
   return (
     <aside
@@ -54,6 +58,11 @@ export const Aside = ({
 
             <Statistics tasks={tasks} />
           </div>
+
+          <ClearCompleted
+            completedCount={completedCount}
+            onClear={onClearCompleted}
+          />
         </>
       )}
 
