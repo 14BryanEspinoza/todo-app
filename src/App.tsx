@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   type NewTaskInput,
   type Task,
@@ -38,49 +38,63 @@ function App() {
     return () => clearTimeout(timer);
   }, [pendingUndo]);
 
-  const normalizedSearch = normalizeText(search.trim());
+  const visibleTask = useMemo(() => {
+    const normalizedSearch = normalizeText(search.trim());
 
-  const visibleTask = sortTasks(
-    tasks
-      .filter((task) => {
-        if (filter === 'active') return !task.completed;
-        if (filter === 'completed') return task.completed;
-        if (filter === 'overdue') return isOverdue(task);
-        return true;
-      })
-      .filter((task) => normalizeText(task.title).includes(normalizedSearch)),
-    sort,
+    return sortTasks(
+      tasks
+        .filter((task) => {
+          if (filter === 'active') return !task.completed;
+          if (filter === 'completed') return task.completed;
+          if (filter === 'overdue') return isOverdue(task);
+          return true;
+        })
+        .filter((task) => normalizeText(task.title).includes(normalizedSearch)),
+      sort,
+    );
+  }, [tasks, filter, search, sort]);
+
+  const toggleTask = useCallback(
+    (id: TaskId) => dispatch({ type: 'task/toggle', id }),
+    [dispatch],
   );
 
-  const toggleTask = (id: TaskId) => dispatch({ type: 'task/toggle', id });
+  const addTasks = useCallback(
+    (input: NewTaskInput) =>
+      dispatch({
+        type: 'task/add',
+        task: {
+          id: crypto.randomUUID(),
+          ...input,
+          completed: false,
+          createdAt: new Date().toISOString(),
+        },
+      }),
+    [dispatch],
+  );
 
-  const addTasks = (input: NewTaskInput) =>
-    dispatch({
-      type: 'task/add',
-      task: {
-        id: crypto.randomUUID(),
-        ...input,
-        completed: false,
-        createdAt: new Date().toISOString(),
-      },
-    });
+  const removeTask = useCallback(
+    (id: TaskId) => {
+      const task = tasks.find((item) => item.id === id);
 
-  const removeTask = (id: TaskId) => {
-    const task = tasks.find((item) => item.id === id);
+      if (!task) return;
 
-    if (!task) return;
+      setPendingUndo({
+        message: 'Tarea eliminada',
+        entries: [{ task, index: tasks.indexOf(task) }],
+      });
+      dispatch({ type: 'task/remove', id });
+    },
+    [tasks, dispatch],
+  );
 
-    setPendingUndo({
-      message: 'Tarea eliminada',
-      entries: [{ task, index: tasks.indexOf(task) }],
-    });
-    dispatch({ type: 'task/remove', id });
-  };
+  const editTask = useCallback(
+    (id: TaskId, input: NewTaskInput) =>
+      dispatch({ type: 'task/update', id, input }),
+    [dispatch],
+  );
 
-  const editTask = (id: TaskId, input: NewTaskInput) =>
-    dispatch({ type: 'task/update', id, input });
-
-  const clearCompleted = () => {
+  const clearCompleted = useCallback(() => {
     const entries = tasks
       .map((task, index) => ({ task, index }))
       .filter(({ task }) => task.completed);
@@ -95,14 +109,14 @@ function App() {
       entries,
     });
     dispatch({ type: 'task/clear-completed' });
-  };
+  }, [tasks, dispatch]);
 
-  const undo = () => {
+  const undo = useCallback(() => {
     if (!pendingUndo) return;
 
     dispatch({ type: 'task/restore', entries: pendingUndo.entries });
     setPendingUndo(null);
-  };
+  }, [pendingUndo, dispatch]);
 
   return (
     <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] gap-3 overflow-hidden p-3 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)_auto] md:gap-4 md:p-4 md:[grid-template-areas:'aside_main'_'aside_footer']">

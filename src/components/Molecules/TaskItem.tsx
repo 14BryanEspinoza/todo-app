@@ -1,4 +1,5 @@
 import {
+  memo,
   useRef,
   useState,
   type ChangeEvent,
@@ -33,7 +34,12 @@ const priorityStyles: Record<TaskPriority, string> = {
   high: 'bg-danger/15 text-danger',
 };
 
-export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
+export const TaskItem = memo(function TaskItem({
+  task,
+  onToggle,
+  onRemove,
+  onEdit,
+}: Props) {
   const [isEditing, setIsEditing] = useState(false);
   const [draftTitle, setDraftTitle] = useState(task.title);
   const [draftPriority, setDraftPriority] = useState<TaskPriority>(
@@ -248,4 +254,4 @@ export const TaskItem = ({ task, onToggle, onRemove, onEdit }: Props) => {
       </Button>
     </li>
   );
-};
+});
