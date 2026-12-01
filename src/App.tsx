@@ -57,8 +57,8 @@ function App() {
     dispatch({ type: 'task/remove', id });
   };
 
-  const editTask = (id: TaskId, title: string) =>
-    dispatch({ type: 'task/update', id, title });
+  const editTask = (id: TaskId, input: NewTaskInput) =>
+    dispatch({ type: 'task/update', id, input });
 
   const clearCompleted = () => dispatch({ type: 'task/clear-completed' });
 

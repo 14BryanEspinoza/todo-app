@@ -1,4 +1,4 @@
-import type { Task, TaskId } from '@models';
+import type { NewTaskInput, Task, TaskId } from '@models';
 import { IoMdCheckboxOutline } from 'react-icons/io';
 import { TaskItem } from '@components/Molecules';
 
@@ -6,7 +6,7 @@ interface Props {
   tasks: Task[];
   onToggle: (id: TaskId) => void;
   onRemove: (id: TaskId) => void;
-  onEdit: (id: TaskId, title: string) => void;
+  onEdit: (id: TaskId, input: NewTaskInput) => void;
 }
 
 export const TaskList = ({ tasks, onToggle, onRemove, onEdit }: Props) => {
