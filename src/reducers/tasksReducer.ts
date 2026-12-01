@@ -1,7 +1,7 @@
 import type { NewTaskInput, Task, TaskId } from '@models';
 
 export type TaskAction =
-  | { type: 'task/add'; input: NewTaskInput }
+  | { type: 'task/add'; task: Task }
   | { type: 'task/toggle'; id: TaskId }
   | { type: 'task/remove'; id: TaskId }
   | { type: 'task/update'; id: TaskId; input: NewTaskInput }
@@ -11,15 +11,7 @@ export type TaskAction =
 export const tasksReducer = (state: Task[], action: TaskAction): Task[] => {
   switch (action.type) {
     case 'task/add':
-      return [
-        {
-          id: crypto.randomUUID(),
-          ...action.input,
-          completed: false,
-          createdAt: new Date().toISOString(),
-        },
-        ...state,
-      ];
+      return [action.task, ...state];
 
     case 'task/toggle':
       return state.map((task) =>
@@ -62,7 +54,10 @@ export const tasksReducer = (state: Task[], action: TaskAction): Task[] => {
       return added ? next : state;
     }
 
-    default:
-      return state;
+    default: {
+      const exhaustive: never = action;
+
+      return exhaustive;
+    }
   }
 };

@@ -55,7 +55,15 @@ function App() {
   const toggleTask = (id: TaskId) => dispatch({ type: 'task/toggle', id });
 
   const addTasks = (input: NewTaskInput) =>
-    dispatch({ type: 'task/add', input });
+    dispatch({
+      type: 'task/add',
+      task: {
+        id: crypto.randomUUID(),
+        ...input,
+        completed: false,
+        createdAt: new Date().toISOString(),
+      },
+    });
 
   const removeTask = (id: TaskId) => {
     const task = tasks.find((item) => item.id === id);
