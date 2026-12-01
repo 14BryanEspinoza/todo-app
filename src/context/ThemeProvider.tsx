@@ -22,7 +22,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     try {
       localStorage.setItem(STORAGE_KEY, theme);
     } catch {
-      // La preferencia no es critica: seguimos con el tema en memoria.
+      return;
     }
   }, [theme]);
 
