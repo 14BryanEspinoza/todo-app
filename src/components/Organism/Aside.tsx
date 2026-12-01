@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Task, TaskFilter } from '@models';
 import { dateShort } from '@utils';
 import {
@@ -26,30 +27,45 @@ export const Aside = ({
   onSearchChange,
   className,
 }: Props) => {
+  const [isCollapsed, setIsCollapsed] = useState(false);
+
   return (
     <aside
-      className={`m-4 flex h-[calc(100dvh-2rem)] w-[20dvw] flex-col gap-4 rounded-xl border border-border bg-surface p-4 shadow-lg shadow-black ${className}`}
+      id="app-aside"
+      className={`m-4 flex h-[calc(100dvh-2rem)] flex-col gap-4 overflow-hidden rounded-xl border border-border bg-surface shadow-lg shadow-black transition-[width] duration-300 ${isCollapsed ? 'w-16 p-2' : 'w-[20dvw] p-4'} ${className}`}
     >
-      <Title />
+      <Title
+        isCollapsed={isCollapsed}
+        onToggle={() => setIsCollapsed((prev) => !prev)}
+      />
 
-      <SearchBar value={search} onChange={onSearchChange} />
+      {!isCollapsed && (
+        <>
+          <SearchBar value={search} onChange={onSearchChange} />
 
-      <div className="my-4">
-        <h2 className="text-base font-bold text-text/80">Filtros</h2>
+          <div className="my-4">
+            <h2 className="text-base font-bold text-text/80">Filtros</h2>
 
-        <Filters active={filter} onFilterChanged={onFilterChanged} />
-      </div>
+            <Filters active={filter} onFilterChanged={onFilterChanged} />
+          </div>
 
-      <div>
-        <h2 className="text-base font-bold text-text/80">Estadísticas</h2>
+          <div>
+            <h2 className="text-base font-bold text-text/80">Estadísticas</h2>
 
-        <Statistics tasks={tasks} />
-      </div>
+            <Statistics tasks={tasks} />
+          </div>
+        </>
+      )}
 
-      <div className="my-2 mt-auto flex items-center justify-between border-t-2 border-border px-4 pt-6">
+      <div
+        className={`my-2 mt-auto flex items-center ${isCollapsed ? 'justify-center' : 'justify-between border-t-2 border-border px-4 pt-4'}`}
+      >
         <ToggleTheme />
 
-        <Time date={dateShort({ date: new Date() })} className="text-sm" />
+        <Time
+          date={dateShort({ date: new Date() })}
+          className={`text-sm ${isCollapsed ? 'hidden' : 'block'}`}
+        />
       </div>
     </aside>
   );
