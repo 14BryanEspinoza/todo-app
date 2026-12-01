@@ -120,6 +120,11 @@ function App() {
 
   const dismissUndo = useCallback(() => setPendingUndo(null), []);
 
+  const resetFilters = useCallback(() => {
+    setFilter('all');
+    setSearch('');
+  }, []);
+
   return (
     <div className="grid h-dvh grid-rows-[auto_minmax(0,1fr)_auto] gap-3 overflow-hidden p-3 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)_auto] md:gap-4 md:p-4 md:[grid-template-areas:'aside_main'_'aside_footer']">
       <Aside
@@ -144,9 +149,11 @@ function App() {
         <TaskList
           ref={taskListRef}
           tasks={visibleTasks}
+          hasTasks={tasks.length > 0}
           onToggle={toggleTask}
           onRemove={removeTask}
           onEdit={editTask}
+          onResetFilters={resetFilters}
         />
       </main>
 
