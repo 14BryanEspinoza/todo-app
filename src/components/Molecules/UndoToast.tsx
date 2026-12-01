@@ -40,7 +40,7 @@ export const UndoToast = ({ message, onUndo, onDismiss }: Props) => {
 
   return (
     <div
-      className="fixed bottom-4 left-1/2 z-50 flex w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center justify-between gap-4 rounded-xl border border-border bg-surface px-4 py-3 text-sm panel-shadow md:bottom-6"
+      className="fixed bottom-4 left-1/2 z-50 flex w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2 animate-toast-enter items-center justify-between gap-4 rounded-xl border border-border bg-surface px-4 py-3 text-sm panel-shadow md:bottom-6"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocus={() => setIsFocused(true)}
